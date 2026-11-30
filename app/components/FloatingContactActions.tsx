@@ -4,7 +4,7 @@ export default function FloatingContactActions() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-[60] flex items-end justify-between p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pointer-events-none sm:p-6 sm:pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
       <a
-        href="https://wa.me/918881068681"
+        href="https://wa.me/917905229754"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
