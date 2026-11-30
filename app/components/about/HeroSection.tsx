@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Button } from "../ui";
 
 export default function AboutHeroSection() {
@@ -6,7 +7,7 @@ export default function AboutHeroSection() {
       <div className="max-w-7xl mx-auto px-scale-md-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-scale-md-16 items-center">
           {/* Left Column */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 reveal-left">
             <div className="inline-flex items-center gap-scale-sm-2 bg-secondary border border-outline px-scale-sm-3.5 py-scale-sm-1.5 rounded-full font-label !text-label-xs text-primary font-bold mb-scale-sm-4">
               {/* @ts-expect-error iconify-icon is a web component */}
               <iconify-icon icon="lucide:award" className="text-accent" />
@@ -52,18 +53,21 @@ export default function AboutHeroSection() {
           </div>
 
           {/* Right Column: Leadership Image */}
-          <div className="lg:col-span-6 relative">
-            <div className="relative rounded-2xl overflow-hidden bg-white border border-outline hero-shadow p-2">
+          <div
+            className="lg:col-span-6 relative reveal-right"
+            style={{ "--reveal-delay": "120ms" } as CSSProperties}
+          >
+            <div className="relative rounded-2xl overflow-hidden bg-white border border-outline hero-shadow p-2 group">
               <div className="rounded-xl overflow-hidden relative aspect-[16/9] bg-surface-variant">
                 <img
                   src="/images/business-consulting.jpg"
                   alt="EStartUp India consultants meeting with business founders"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/30 via-transparent to-transparent" />
               </div>
             </div>
-            <div className="absolute -bottom-4 sm:-bottom-5 right-2 sm:-right-3 max-w-[calc(100%-1rem)] bg-white rounded-xl py-scale-sm-3 px-scale-sm-4 card-shadow border border-outline flex items-center gap-scale-sm-3 z-10 shadow-md">
+            <div className="animate-float-slow absolute -bottom-4 sm:-bottom-5 right-2 sm:-right-3 max-w-[calc(100%-1rem)] bg-white rounded-xl py-scale-sm-3 px-scale-sm-4 card-shadow border border-outline flex items-center gap-scale-sm-3 z-10 shadow-md">
               <div className="w-scale-sm-10 h-scale-sm-10 rounded-full bg-secondary flex items-center justify-center text-primary shrink-0">
                 {/* @ts-expect-error iconify-icon is a web component */}
                 <iconify-icon

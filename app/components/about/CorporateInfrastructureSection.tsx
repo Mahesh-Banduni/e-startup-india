@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
+
 export default function CorporateInfrastructureSection() {
   return (
     <section className="py-scale-lg-20 bg-white">
       <div className="max-w-7xl mx-auto px-scale-md-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-scale-lg-16 items-center">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 reveal-left">
             <span className="font-label !text-label-xs uppercase tracking-wider text-primary font-bold bg-secondary border border-outline px-scale-sm-3 py-1 rounded-full">
               CORPORATE INFRASTRUCTURE
             </span>
@@ -58,7 +60,10 @@ export default function CorporateInfrastructureSection() {
               ))}
             </div>
           </div>
-          <div className="lg:col-span-6 mt-scale-sm-6 lg:mt-0">
+          <div
+            className="lg:col-span-6 mt-scale-sm-6 lg:mt-0 reveal-right"
+            style={{ "--reveal-delay": "120ms" } as CSSProperties}
+          >
             <div className="relative rounded-2xl overflow-hidden border border-outline shadow-xl aspect-[16/9] lg:aspect-[4/3]">
               <img
                 src="/images/office.jpg"

@@ -25,7 +25,7 @@ export default function RegistrationFormSection() {
   return (
     <section id="registration-form" className="py-scale-lg-24 bg-surface">
       <div className="max-w-5xl mx-auto px-scale-md-12">
-        <div className="text-center max-w-2xl mx-auto mb-scale-md-12">
+        <div className="reveal text-center max-w-2xl mx-auto mb-scale-md-12">
           <span className="font-label !text-label-xs font-bold uppercase tracking-wider text-primary bg-secondary border border-outline px-scale-sm-3 py-1 rounded-full">
             Application Portal
           </span>
@@ -38,7 +38,7 @@ export default function RegistrationFormSection() {
           </p>
         </div>
 
-        <div className="bg-white rounded-2xl border border-outline card-shadow overflow-hidden">
+        <div className="reveal-scale bg-white rounded-2xl border border-outline card-shadow overflow-hidden">
           {/* Step Progress Indicator */}
           {!submitted && (
             <div className="bg-secondary border-b border-outline px-scale-sm-6 py-scale-sm-5">
@@ -49,14 +49,14 @@ export default function RegistrationFormSection() {
                   return (
                     <div
                       key={s.n}
-                      className={`flex items-center gap-scale-sm-2 font-label !text-label-xs font-bold ${isActive || isDone ? "text-primary" : "text-muted-gray"}`}
+                      className={`flex items-center gap-scale-sm-2 font-label !text-label-xs font-bold transition-colors duration-200 ${isActive || isDone ? "text-primary" : "text-muted-gray"}`}
                     >
                       <span
-                        className={`w-scale-sm-6 h-scale-sm-6 rounded-full flex items-center justify-center !text-label-xs ${
+                        className={`w-scale-sm-6 h-scale-sm-6 rounded-full flex items-center justify-center !text-label-xs transition-all duration-300 ${
                           isDone
-                            ? "bg-tertiary text-white"
+                            ? "bg-tertiary text-white scale-100"
                             : isActive
-                            ? "bg-primary text-white"
+                            ? "bg-primary text-white scale-110 shadow-sm"
                             : "bg-white border border-outline text-muted-gray"
                         }`}
                       >
@@ -73,7 +73,7 @@ export default function RegistrationFormSection() {
           <form onSubmit={handleSubmit} className="p-scale-md-10">
             {/* SUCCESS STATE */}
             {submitted && (
-              <div className="text-center py-scale-lg-16 px-scale-md-8">
+              <div className="step-enter text-center py-scale-lg-16 px-scale-md-8">
                 <div className="w-scale-md-16 h-scale-md-16 rounded-full bg-secondary text-tertiary flex items-center justify-center mx-auto mb-scale-sm-5 border border-outline">
                   {/* @ts-expect-error iconify-icon is a web component */}
                   <iconify-icon icon="lucide:check" className="!text-headline-lg" />
@@ -112,7 +112,7 @@ export default function RegistrationFormSection() {
 
             {/* STEP 1: PERSONAL INFORMATION */}
             {!submitted && currentStep === 1 && (
-              <div>
+              <div key="step-1" className="step-enter">
                 <div className="mb-scale-sm-6 pb-scale-sm-4 border-b border-outline">
                   <h3 className="text-headline-sm text-primary">A. Personal Information</h3>
                   <p className="para-text-5 !text-muted-gray mt-1">Primary contact points for correspondence and verification.</p>
@@ -150,7 +150,7 @@ export default function RegistrationFormSection() {
 
             {/* STEP 2: PROFESSIONAL INFORMATION */}
             {!submitted && currentStep === 2 && (
-              <div>
+              <div key="step-2" className="step-enter">
                 <div className="mb-scale-sm-6 pb-scale-sm-4 border-b border-outline">
                   <h3 className="text-headline-sm text-primary">B. Professional Information</h3>
                   <p className="para-text-5 !text-muted-gray mt-1">Credentials, council registrations, and experience tenure.</p>
@@ -216,7 +216,7 @@ export default function RegistrationFormSection() {
 
             {/* STEP 3: BUSINESS INFORMATION */}
             {!submitted && currentStep === 3 && (
-              <div>
+              <div key="step-3" className="step-enter">
                 <div className="mb-scale-sm-6 pb-scale-sm-4 border-b border-outline">
                   <h3 className="text-headline-sm text-primary">C. Business &amp; Practice Information</h3>
                   <p className="para-text-5 !text-muted-gray mt-1">Physical office presence and digital verification profiles.</p>
@@ -280,7 +280,7 @@ export default function RegistrationFormSection() {
 
             {/* STEP 4: SERVICES & DOCUMENTS */}
             {!submitted && currentStep === 4 && (
-              <div>
+              <div key="step-4" className="step-enter">
                 <div className="mb-scale-sm-6 pb-scale-sm-4 border-b border-outline">
                   <h3 className="text-headline-sm text-primary">D. Services Offered</h3>
                   <p className="para-text-5 !text-muted-gray mt-1">Select all professional services you offer.</p>
@@ -345,7 +345,7 @@ export default function RegistrationFormSection() {
 
             {/* STEP 5: DECLARATION */}
             {!submitted && currentStep === 5 && (
-              <div>
+              <div key="step-5" className="step-enter">
                 <div className="mb-scale-sm-6 pb-scale-sm-4 border-b border-outline">
                   <h3 className="text-headline-sm text-primary">F. Additional Information</h3>
                   <p className="para-text-5 !text-muted-gray mt-1">Provide specific focus areas and operational preferences.</p>

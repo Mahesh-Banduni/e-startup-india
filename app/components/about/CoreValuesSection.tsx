@@ -1,8 +1,10 @@
+import type { CSSProperties } from "react";
+
 export default function CoreValuesSection() {
   return (
     <section className="py-scale-lg-20 bg-secondary border-y border-outline">
       <div className="max-w-7xl mx-auto px-scale-md-12">
-        <div className="max-w-2xl mx-auto text-center mb-scale-lg-16">
+        <div className="reveal max-w-2xl mx-auto text-center mb-scale-lg-16">
           <span className="inline-flex items-center rounded-full border border-outline bg-white px-scale-sm-3 py-scale-sm-1.5 font-label !text-label-xs uppercase tracking-wider text-primary font-bold">
             OUR GUIDING PRINCIPLES
           </span>
@@ -33,12 +35,13 @@ export default function CoreValuesSection() {
               title: "Founder-First Velocity",
               desc: "Speed matters in business. We leverage proprietary cloud intake workflows to compress typical 3-week MCA registration cycles down to mere business days.",
             },
-          ].map((val) => (
+          ].map((val, idx) => (
             <div
               key={val.title}
-              className="h-full bg-white rounded-2xl p-scale-sm-8 border border-outline card-shadow card-shadow-hover transition-all duration-200 hover:-translate-y-1"
+              className="reveal group h-full bg-white rounded-2xl p-scale-sm-8 border border-outline card-shadow card-shadow-hover hover:border-primary/20"
+              style={{ "--reveal-delay": `${idx * 90}ms` } as CSSProperties}
             >
-              <div className="w-scale-md-12 h-scale-md-12 rounded-xl bg-secondary text-primary flex items-center justify-center mb-scale-sm-6 ring-1 ring-inset ring-outline/70">
+              <div className="w-scale-md-12 h-scale-md-12 rounded-xl bg-secondary text-primary flex items-center justify-center mb-scale-sm-6 ring-1 ring-inset ring-outline/70 transition-transform duration-300 group-hover:scale-105">
                 {/* @ts-expect-error iconify-icon is a web component */}
                 <iconify-icon
                   icon={val.icon}

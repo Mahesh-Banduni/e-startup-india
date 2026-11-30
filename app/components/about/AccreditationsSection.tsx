@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
+
 export default function AccreditationsSection() {
   return (
     <section className="py-scale-lg-20 bg-secondary border-y border-outline">
       <div className="max-w-7xl mx-auto px-scale-md-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-scale-md-12 items-center">
-          <div className="lg:col-span-5 order-2 lg:order-1">
+          <div className="lg:col-span-5 order-2 lg:order-1 reveal-left">
             <div className="relative rounded-2xl overflow-hidden border border-outline shadow-xl aspect-[4/3]">
               <img
                 src="/images/about-legal-certified.jpg"
@@ -12,7 +14,10 @@ export default function AccreditationsSection() {
               />
             </div>
           </div>
-          <div className="lg:col-span-7 order-1 lg:order-2">
+          <div
+            className="lg:col-span-7 order-1 lg:order-2 reveal-right"
+            style={{ "--reveal-delay": "100ms" } as CSSProperties}
+          >
             <span className="font-label !text-label-xs uppercase tracking-wider text-primary font-bold bg-white border border-outline px-scale-sm-3 py-1 rounded-full">
               CREDENTIALS &amp; ACCREDITATIONS
             </span>

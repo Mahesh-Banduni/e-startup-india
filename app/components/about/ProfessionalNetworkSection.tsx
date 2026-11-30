@@ -4,7 +4,7 @@ export default function ProfessionalNetworkSection() {
   return (
     <section className="py-scale-lg-20 bg-white">
       <div className="max-w-7xl mx-auto px-scale-md-12">
-        <div className="rounded-2xl bg-primary text-white p-scale-md-14 relative overflow-hidden">
+        <div className="reveal-scale rounded-2xl bg-primary text-white p-scale-md-14 relative overflow-hidden">
           <div className="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
             {/* @ts-expect-error iconify-icon is a web component */}
             <iconify-icon

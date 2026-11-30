@@ -4,7 +4,7 @@ export default function FinalCallToActionSection() {
   return (
     <section className="py-scale-lg-20 bg-white">
       <div className="max-w-5xl mx-auto px-scale-md-12">
-        <div className="rounded-2xl bg-secondary border border-outline p-scale-sm-12">
+        <div className="reveal-scale rounded-2xl bg-secondary border border-outline p-scale-sm-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-scale-sm-8 items-center">
             <div className="lg:col-span-4 aspect-[4/3] rounded-xl overflow-hidden border border-outline shadow-md">
               <img

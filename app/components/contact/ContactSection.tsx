@@ -1,11 +1,12 @@
 "use client";
+import type { CSSProperties } from "react";
 import { Button, Input, Label, Select, Textarea } from "../ui";
 
 export default function ContactSection() {
   return (
     <section className="py-scale-lg-16 bg-surface relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-scale-md-12">
-        <div className="max-w-3xl mb-scale-md-12">
+        <div className="reveal max-w-3xl mb-scale-md-12">
           <div className="inline-flex items-center gap-scale-sm-2 bg-secondary border border-outline px-scale-sm-3.5 py-1.5 rounded-full font-label !text-label-xs text-primary font-bold mb-scale-sm-4">
             {/* @ts-expect-error iconify-icon is a web component */}
             <iconify-icon icon="lucide:headset" className="text-accent" />
@@ -26,7 +27,7 @@ export default function ContactSection() {
           {/* LEFT COLUMN: Consultation Form */}
           <div
             id="consultation-form"
-            className="lg:col-span-7 bg-white rounded-2xl border border-outline p-scale-md-10 card-shadow"
+            className="reveal-left lg:col-span-7 bg-white rounded-2xl border border-outline p-scale-md-10 card-shadow"
           >
             <h2 className="text-headline-sm text-primary mb-scale-sm-2">
               Book a Free 30-Minute Consultation
@@ -138,7 +139,10 @@ export default function ContactSection() {
           </div>
 
           {/* RIGHT COLUMN: Office Details */}
-          <div className="lg:col-span-5 flex flex-col gap-scale-sm-8">
+          <div
+            className="reveal-right lg:col-span-5 flex flex-col gap-scale-sm-8"
+            style={{ "--reveal-delay": "120ms" } as CSSProperties}
+          >
             {/* Office Image */}
             <div className="rounded-2xl overflow-hidden bg-white border border-outline card-shadow p-scale-sm-2">
               <div className="rounded-xl overflow-hidden aspect-[4/3] bg-surface-variant relative">

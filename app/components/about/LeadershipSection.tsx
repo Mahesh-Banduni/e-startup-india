@@ -1,8 +1,10 @@
+import type { CSSProperties } from "react";
+
 export default function LeadershipSection() {
   return (
     <section className="py-scale-lg-20 bg-white">
       <div className="max-w-7xl mx-auto px-scale-md-12">
-        <div className="max-w-2xl mx-auto text-center mb-scale-lg-16">
+        <div className="reveal max-w-2xl mx-auto text-center mb-scale-lg-16">
           <span className="inline-flex items-center rounded-full border border-outline bg-secondary px-scale-sm-3 py-scale-sm-1.5 font-label !text-label-xs uppercase tracking-wider text-primary font-bold">
             MEET THE LEADERSHIP
           </span>
@@ -44,15 +46,16 @@ export default function LeadershipSection() {
               roleColor: "text-tertiary",
               bio: "Ex-VC operating partner assisting startups with pitch readiness and SISFS grants.",
             },
-          ].map((member) => (
+          ].map((member, idx) => (
             <article
               key={member.name}
-              className="h-full bg-white rounded-2xl border border-outline p-scale-sm-6 text-center card-shadow card-shadow-hover transition-all duration-200 hover:-translate-y-1"
+              className="reveal group h-full bg-white rounded-2xl border border-outline p-scale-sm-6 text-center card-shadow card-shadow-hover hover:border-primary/20"
+              style={{ "--reveal-delay": `${idx * 80}ms` } as CSSProperties}
             >
               <img
                 src={member.img}
                 alt={member.name}
-                className="w-24 h-24 rounded-full mx-auto object-cover border-4 border-white ring-1 ring-outline mb-scale-sm-4 shadow-sm"
+                className="w-24 h-24 rounded-full mx-auto object-cover border-4 border-white ring-1 ring-outline mb-scale-sm-4 shadow-sm transition-transform duration-300 group-hover:scale-105"
               />
               <h3 className="font-label text-label-lg text-primary">
                 {member.name}

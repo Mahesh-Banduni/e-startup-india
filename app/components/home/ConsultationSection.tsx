@@ -4,7 +4,7 @@ export default function ConsultationSection() {
   return (
     <section id="consultation" className="py-scale-lg-20 bg-white">
       <div className="max-w-7xl mx-auto px-scale-md-12">
-        <div className="relative overflow-hidden rounded-2xl bg-primary text-on-primary py-scale-lg-16 px-scale-lg-16 text-center card-shadow">
+        <div className="reveal-scale relative overflow-hidden rounded-2xl bg-primary text-on-primary py-scale-lg-16 px-scale-lg-16 text-center card-shadow">
           <div className="relative z-10 max-w-3xl mx-auto">
         <span className="inline-flex items-center gap-scale-sm-2 px-scale-sm-3 py-1 rounded-full bg-white/10 text-white font-label !text-label-xs font-bold border border-white/20 mb-scale-sm-6">
           {/* @ts-expect-error iconify-icon is a web component */}

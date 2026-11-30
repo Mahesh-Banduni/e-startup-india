@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Button } from "../ui";
 
 export default function HomeHeroSection() {
@@ -5,9 +6,9 @@ export default function HomeHeroSection() {
     <section className="relative overflow-hidden bg-surface pt-scale-lg-16 pb-scale-lg-24">
       <div className="max-w-7xl mx-auto px-scale-md-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-scale-lg-14 items-center">
-          <div className="lg:col-span-6 flex flex-col justify-center">
+          <div className="lg:col-span-6 flex flex-col justify-center reveal-left">
             <div className="inline-flex items-center gap-scale-sm-2 self-start bg-secondary border border-outline text-charcoal px-scale-sm-3.5 py-scale-sm-1.5 rounded-full font-label !text-label-xs mb-scale-sm-6">
-              <span className="flex w-scale-sm-2 h-scale-sm-2 rounded-full bg-accent shrink-0" />
+              <span className="animate-pulse-subtle flex w-scale-sm-2 h-scale-sm-2 rounded-full bg-accent shrink-0" />
               <span className="text-primary font-bold">India&apos;s Leading Startup Growth Partner</span>
               <span className="text-tertiary font-bold hidden xs:inline">• 100% Digital</span>
             </div>
@@ -34,7 +35,7 @@ export default function HomeHeroSection() {
             <div className="mt-scale-md-10 pt-scale-sm-7 border-t border-outline flex flex-col sm:flex-row sm:items-center gap-scale-sm-4 sm:gap-scale-sm-6">
               <div className="flex -space-x-2.5">
                 {["/images/founder-priya.jpg","/images/founder-arjun.jpg","/images/founder-sneha.jpg","/images/founder-rahul.jpg"].map((src, i) => (
-                  <img key={i} src={src} alt="Indian startup founder" className="w-scale-md-10 h-scale-md-10 rounded-full border-2 border-white object-cover shadow-sm" />
+                  <img key={i} src={src} alt="Indian startup founder" className="w-scale-md-10 h-scale-md-10 rounded-full border-2 border-white object-cover shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:z-10" />
                 ))}
               </div>
               <div>
@@ -49,10 +50,13 @@ export default function HomeHeroSection() {
               </div>
             </div>
           </div>
-          <div className="lg:col-span-6 relative mt-scale-sm-4 lg:mt-0">
-            <div className="relative rounded-2xl overflow-hidden bg-white border border-outline hero-shadow p-scale-sm-2">
+          <div
+            className="lg:col-span-6 relative mt-scale-sm-4 lg:mt-0 reveal-right"
+            style={{ "--reveal-delay": "120ms" } as CSSProperties}
+          >
+            <div className="relative rounded-2xl overflow-hidden bg-white border border-outline hero-shadow p-scale-sm-2 group">
               <div className="rounded-xl overflow-hidden relative aspect-[4/3] bg-surface-variant">
-                <img src="/images/home-hero.png" alt="Startup founders collaborating around a table" className="w-full h-full object-cover" />
+                <img src="/images/home-hero.png" alt="Startup founders collaborating around a table" className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/30 via-transparent to-transparent" />
               </div>
             </div>
@@ -69,7 +73,7 @@ export default function HomeHeroSection() {
                 <p className="para-text-5 !text-muted-gray">Zero physical office visits needed</p>
               </div>
             </div> */}
-            <div className="absolute -top-4 sm:-top-5 right-2 sm:-right-3 max-w-[calc(100%-1rem)] bg-white rounded-xl py-scale-sm-3 px-scale-sm-4 card-shadow border border-outline flex items-center gap-scale-sm-3 z-10 shadow-md">
+            <div className="animate-float-slow absolute -top-4 sm:-top-5 right-2 sm:-right-3 max-w-[calc(100%-1rem)] bg-white rounded-xl py-scale-sm-3 px-scale-sm-4 card-shadow border border-outline flex items-center gap-scale-sm-3 z-10 shadow-md">
               <div className="w-scale-sm-9 h-scale-sm-9 rounded-full bg-secondary flex items-center justify-center text-primary shrink-0">
                 {/* @ts-expect-error iconify-icon is a web component */}
                 <iconify-icon icon="lucide:trophy" className="text-accent" />

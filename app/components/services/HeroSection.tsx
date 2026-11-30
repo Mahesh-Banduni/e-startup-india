@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Button } from "../ui";
 
 export default function ServicesHeroSection() {
@@ -6,7 +7,7 @@ export default function ServicesHeroSection() {
       <div className="max-w-7xl mx-auto px-scale-md-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-scale-md-12 items-center">
           {/* Hero Text Left */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 reveal-left">
             <div className="inline-flex items-center gap-scale-sm-2 bg-white/10 border border-white/20 text-white px-scale-sm-3.5 py-scale-sm-1.5 rounded-full font-label !text-label-xs uppercase tracking-wider mb-scale-sm-4">
               {/* @ts-expect-error iconify-icon is a web component */}
               <iconify-icon icon="lucide:layers" className="text-accent" />
@@ -60,18 +61,21 @@ export default function ServicesHeroSection() {
           </div>
 
           {/* Hero Image Right */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative rounded-2xl overflow-hidden bg-white/10 border border-white/20 hero-shadow p-scale-sm-2">
+          <div
+            className="lg:col-span-5 relative reveal-right"
+            style={{ "--reveal-delay": "120ms" } as CSSProperties}
+          >
+            <div className="relative rounded-2xl overflow-hidden bg-white/10 border border-white/20 hero-shadow p-scale-sm-2 group">
               <div className="rounded-xl overflow-hidden aspect-[4/3] bg-primary relative">
                 <img
                   src="/images/business-registration.jpg"
                   alt="Senior chartered consultant presenting company incorporation paperwork"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent" />
               </div>
             </div>
-            <div className="absolute -bottom-4 -left-3 bg-white text-charcoal rounded-xl py-scale-sm-3 px-scale-sm-4 card-shadow border border-outline flex items-center gap-scale-sm-3 z-10">
+            <div className="animate-float-slow absolute -bottom-4 -left-3 bg-white text-charcoal rounded-xl py-scale-sm-3 px-scale-sm-4 card-shadow border border-outline flex items-center gap-scale-sm-3 z-10">
               <div className="w-scale-md-10 h-scale-md-10 rounded-full bg-secondary flex items-center justify-center text-primary">
                 {/* @ts-expect-error iconify-icon is a web component */}
                 <iconify-icon

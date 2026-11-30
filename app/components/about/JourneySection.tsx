@@ -1,8 +1,10 @@
+import type { CSSProperties } from "react";
+
 export default function JourneySection() {
   return (
     <section className="py-scale-lg-20 bg-secondary border-y border-outline">
       <div className="max-w-7xl mx-auto px-scale-md-12">
-        <div className="max-w-2xl mx-auto text-center mb-scale-lg-16">
+        <div className="reveal max-w-2xl mx-auto text-center mb-scale-lg-16">
           <span className="font-label !text-label-xs uppercase tracking-wider text-primary font-bold bg-white border border-outline px-scale-sm-3 py-1 rounded-full">
             15+ YEARS OF INSTITUTIONAL EXCELLENCE
           </span>
@@ -40,10 +42,11 @@ export default function JourneySection() {
               desc: "Operating across all 28 Indian States with 150+ empaneled chartered accountants, CS practitioners, and trademark attorneys nationwide.",
               badge: "Pan-India Presence",
             },
-          ].map((m) => (
+          ].map((m, idx) => (
             <div
               key={m.year}
-              className="p-scale-sm-6 rounded-2xl bg-white border border-outline card-shadow card-shadow-hover transition-all duration-200 hover:-translate-y-1 flex h-full flex-col justify-between"
+              className="reveal p-scale-sm-6 rounded-2xl bg-white border border-outline card-shadow card-shadow-hover hover:border-primary/20 flex h-full flex-col justify-between"
+              style={{ "--reveal-delay": `${idx * 80}ms` } as CSSProperties}
             >
               <div>
                 <span className="inline-block px-scale-sm-3 py-1 rounded-md bg-secondary text-primary font-mono font-bold !text-label-sm border border-outline mb-scale-sm-4">

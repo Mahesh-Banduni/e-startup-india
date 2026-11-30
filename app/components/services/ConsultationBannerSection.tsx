@@ -3,7 +3,7 @@ import { Button } from "../ui";
 export default function ConsultationBannerSection() {
   return (
     <section className="py-scale-lg-20 bg-primary text-white text-center">
-      <div className="max-w-4xl mx-auto px-scale-md-12">
+      <div className="reveal max-w-4xl mx-auto px-scale-md-12">
         <h2 className="text-headline-xl text-white">
           Need a Custom Multi-Service Retainer?
         </h2>

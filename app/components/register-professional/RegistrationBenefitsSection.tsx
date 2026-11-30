@@ -1,8 +1,10 @@
+import type { CSSProperties } from "react";
+
 export default function RegistrationBenefitsSection() {
   return (
     <section className="bg-surface-variant/50 py-16 sm:py-20">
       <div className="max-w-7xl mx-auto px-scale-md-12">
-        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
+        <div className="reveal max-w-3xl mx-auto text-center mb-10 sm:mb-12">
           <span className="inline-flex items-center gap-2 rounded-full border border-outline bg-white px-3 py-1.5 font-label !text-label-xs font-bold uppercase tracking-wider text-primary shadow-sm">
             <span className="h-2 w-2 rounded-full bg-accent" /> Network Benefits
           </span>
@@ -23,10 +25,11 @@ export default function RegistrationBenefitsSection() {
             { icon: "lucide:badge-check", iconColor: "text-tertiary", title: "Showcase Your Expertise & Qualifications", desc: "Feature on our verified directory with your ICAI/ICSI/Bar credentials, industry publications, and client recommendation scores." },
             { icon: "lucide:handshake", iconColor: "text-primary", title: "Collaborate with Industry Experts", desc: "Co-counsel on complex cross-border transactions, intellectual property litigation, and venture capital due diligence audits." },
             { icon: "lucide:trending-up", iconColor: "text-tertiary", title: "Grow Your Professional Career", desc: "Scale your firm revenue with recurring statutory retainers and institutional advisory mandates across growing startup hubs." },
-          ].map((b) => (
+          ].map((b, idx) => (
             <article
               key={b.title}
-              className="group rounded-2xl border border-outline/80 bg-white p-6 sm:p-7 shadow-[0_8px_24px_rgba(10,37,64,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-primary/20 hover:shadow-[0_16px_34px_rgba(10,37,64,0.10)]"
+              className="reveal group rounded-2xl border border-outline/80 bg-white p-6 sm:p-7 shadow-[0_8px_24px_rgba(10,37,64,0.05)] card-shadow-hover hover:border-primary/20"
+              style={{ "--reveal-delay": `${(idx % 3) * 80}ms` } as CSSProperties}
             >
               <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-surface-variant text-primary ring-1 ring-inset ring-outline/70 transition-colors group-hover:bg-primary group-hover:text-white">
                 {/* @ts-expect-error iconify-icon is a web component */}
@@ -38,7 +41,7 @@ export default function RegistrationBenefitsSection() {
           ))}
 
           {/* Benefit 7 (wide) */}
-          <article className="relative flex flex-col justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-primary via-primary to-[#12385b] p-6 text-white shadow-[0_14px_34px_rgba(10,37,64,0.2)] sm:p-8 md:col-span-2 lg:col-span-2">
+          <article className="reveal-scale relative flex flex-col justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-primary via-primary to-[#12385b] p-6 text-white shadow-[0_14px_34px_rgba(10,37,64,0.2)] sm:p-8 md:col-span-2 lg:col-span-2">
             <div aria-hidden="true" className="absolute -right-14 -top-20 h-64 w-64 rounded-full border border-white/10" />
             <div aria-hidden="true" className="absolute right-0 -top-8 h-40 w-40 rounded-full border border-white/10" />
             <div className="relative z-10 flex items-start gap-5">

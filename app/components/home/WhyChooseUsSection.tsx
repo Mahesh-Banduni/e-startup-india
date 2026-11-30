@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Button } from "../ui";
 
 const whyPoints = [
@@ -12,7 +13,7 @@ export default function WhyChooseUsSection() {
     <section id="why-choose-us" className="py-scale-lg-24 bg-white">
       <div className="max-w-7xl mx-auto px-scale-md-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-scale-lg-16 items-center">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 reveal-left">
             <div className="inline-flex items-center gap-scale-sm-1.5 px-scale-sm-3 py-1 rounded-full bg-secondary border border-outline text-primary font-label !text-label-xs font-bold uppercase tracking-wider mb-scale-sm-4">
               {/* @ts-expect-error iconify-icon is a web component */}
               <iconify-icon icon="lucide:award" className="text-accent" />
@@ -29,9 +30,13 @@ export default function WhyChooseUsSection() {
             </div>
           </div>
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-scale-sm-6 mt-scale-sm-6 lg:mt-0">
-            {whyPoints.map((point) => (
-              <div key={point.title} className="bg-white rounded-xl p-scale-sm-6 border border-outline card-shadow card-shadow-hover transition-all duration-200">
-                <div className="w-scale-md-12 h-scale-md-12 rounded-lg bg-secondary flex items-center justify-center mb-scale-sm-4">
+            {whyPoints.map((point, idx) => (
+              <div
+                key={point.title}
+                className="reveal-scale group bg-white rounded-xl p-scale-sm-6 border border-outline card-shadow card-shadow-hover hover:border-primary/20"
+                style={{ "--reveal-delay": `${idx * 80}ms` } as CSSProperties}
+              >
+                <div className="w-scale-md-12 h-scale-md-12 rounded-lg bg-secondary flex items-center justify-center mb-scale-sm-4 transition-transform duration-300 group-hover:scale-105">
                   {/* @ts-expect-error iconify-icon is a web component */}
                   <iconify-icon icon={point.icon} className={`${point.iconColor} !text-headline-sm`} />
                 </div>

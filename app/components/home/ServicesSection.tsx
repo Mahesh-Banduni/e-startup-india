@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Button } from "../ui";
 import ServiceCard from "../services/ServiceCard";
 
@@ -81,7 +82,7 @@ export default function HomeServicesSection() {
   return (
     <section id="services" className="py-scale-lg-24 bg-secondary/60 relative">
       <div className="max-w-7xl mx-auto px-scale-md-12">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-scale-sm-6 pb-scale-sm-6 md:pb-scale-md-8 border-b border-outline">
+        <div className="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-scale-sm-6 pb-scale-sm-6 md:pb-scale-md-8 border-b border-outline">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-scale-sm-1.5 px-scale-sm-3 py-1 rounded-full bg-white border border-outline text-tertiary font-label !text-label-xs font-bold uppercase tracking-wider mb-scale-sm-3">
               {/* @ts-expect-error iconify-icon is a web component */}
@@ -100,8 +101,14 @@ export default function HomeServicesSection() {
       </div>
       <div className="max-w-7xl mx-auto px-scale-md-12 mt-scale-md-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-scale-sm-5">
-          {displayServices.map((card) => (
-            <ServiceCard key={card.title} image={card.image} alt={card.alt} title={card.title} description={card.description} category={card.category} href="/services" actionLabel="Explore service" index={serviceCards.indexOf(card) + 1} />
+          {displayServices.map((card, idx) => (
+            <div
+              key={card.title}
+              className="reveal h-full"
+              style={{ "--reveal-delay": `${idx * 80}ms` } as CSSProperties}
+            >
+              <ServiceCard image={card.image} alt={card.alt} title={card.title} description={card.description} category={card.category} href="/services" actionLabel="Explore service" index={serviceCards.indexOf(card) + 1} />
+            </div>
           ))}
         </div>
       </div>

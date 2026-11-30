@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "./ui";
@@ -15,9 +15,25 @@ const navLinks = [
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 glass-header border-b border-outline transition-all duration-200">
+    <header
+      className={`sticky top-0 z-50 glass-header border-b transition-all duration-300 ${
+        isScrolled
+          ? "border-outline/90 shadow-[0_6px_24px_rgba(10,37,64,0.06)]"
+          : "border-outline/70"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-scale-md-12 h-scale-md-22 flex items-center justify-between">
         {/* BRAND LOGO */}
         <Link
@@ -26,7 +42,7 @@ export default function Navbar() {
           aria-label="EStartUp India Homepage"
           onClick={() => setMobileMenuOpen(false)}
         >
-          <div className="w-scale-lg-22 h-scale-lg-22 flex items-center justify-center">
+          <div className="w-scale-lg-22 h-scale-lg-22 flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
             <img
               src="/images/logo.png"
               alt="EStartUp India Logo"
@@ -56,11 +72,12 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={
+                aria-current={isActive ? "page" : undefined}
+                className={`nav-link py-1 transition-colors duration-200 ${
                   isActive
-                    ? "text-primary font-bold border-b-2 border-accent pb-1"
-                    : "hover:text-accent transition-colors"
-                }
+                    ? "active text-primary font-bold"
+                    : "hover:text-primary"
+                }`}
               >
                 {link.label}
               </Link>
@@ -107,7 +124,7 @@ export default function Navbar() {
 
       {/* MOBILE NAVIGATION DRAWER */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-outline bg-white/98 backdrop-blur-lg px-scale-sm-6 py-scale-sm-4 shadow-xl animate-in slide-in-from-top-2 duration-200">
+        <div className="lg:hidden border-t border-outline bg-white/98 backdrop-blur-lg px-scale-sm-6 py-scale-sm-4 shadow-xl mobile-drawer-enter">
           <nav className="flex flex-col space-y-scale-sm-2 font-label para-text-3 !text-charcoal">
             {navLinks.map((link) => {
               const isActive =

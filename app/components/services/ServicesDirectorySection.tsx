@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import ServiceCard from "./ServiceCard";
 
 const services = [
@@ -55,7 +56,7 @@ export default function ServicesDirectorySection() {
   return (
     <section id="service-directory" className="py-scale-lg-16 bg-white scroll-mt-24">
       <div className="max-w-7xl mx-auto px-scale-md-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-scale-sm-4 mb-scale-md-10 pb-scale-sm-6 border-b border-outline">
+        <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-scale-sm-4 mb-scale-md-10 pb-scale-sm-6 border-b border-outline">
           <div>
             <span className="font-label !text-label-xs font-bold uppercase tracking-wider text-primary bg-secondary border border-outline px-scale-sm-3 py-1 rounded-full">
               Core Offerings
@@ -72,17 +73,22 @@ export default function ServicesDirectorySection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-scale-sm-6">
             {services.map((svc, index) => (
-              <ServiceCard
+              <div
                 key={svc.title}
-                image={svc.img}
-                alt={svc.alt}
-                title={svc.title}
-                description={svc.desc}
-                category={["Registration", "Registration", "Compliance", "Compliance", "Funding", "Funding", "Intellectual property", "Advisory"][index] ?? "Services"}
-                href="/contact"
-                actionLabel="Discuss this service"
-                index={index + 1}
-              />
+                className="reveal h-full"
+                style={{ "--reveal-delay": `${(index % 3) * 80}ms` } as CSSProperties}
+              >
+                <ServiceCard
+                  image={svc.img}
+                  alt={svc.alt}
+                  title={svc.title}
+                  description={svc.desc}
+                  category={["Registration", "Registration", "Compliance", "Compliance", "Funding", "Funding", "Intellectual property", "Advisory"][index] ?? "Services"}
+                  href="/contact"
+                  actionLabel="Discuss this service"
+                  index={index + 1}
+                />
+              </div>
             ))}
         </div>
       </div>

@@ -1,8 +1,10 @@
+import type { CSSProperties } from "react";
+
 export default function VerificationProcessSection() {
   return (
     <section id="how-it-works" className="py-scale-lg-20 bg-white border-t border-outline">
       <div className="max-w-7xl mx-auto px-scale-md-12">
-        <div className="text-center max-w-2xl mx-auto mb-scale-lg-16">
+        <div className="reveal text-center max-w-2xl mx-auto mb-scale-lg-16">
           <span className="font-label !text-label-xs font-bold uppercase tracking-wider text-primary bg-secondary border border-outline px-scale-sm-3 py-1 rounded-full">
             Transparent Pipeline
           </span>
@@ -17,9 +19,13 @@ export default function VerificationProcessSection() {
             { n: 2, color: "bg-accent", title: "Profile Verification", desc: "Our team reviews your submitted information and professional credentials against official council databases (ICAI, ICSI, Bar Council)." },
             { n: 3, color: "bg-tertiary", title: "Onboarding & Approval", desc: "Eligible professionals are contacted for onboarding, partnership agreement execution, and profile directory activation." },
             { n: 4, color: "bg-primary", title: "Start Collaborating", desc: "Explore opportunities to connect with startups and business owners requiring specialized advisory, compliance, and legal filings." },
-          ].map((step) => (
-            <article key={step.n} className="p-scale-sm-6 rounded-2xl border border-outline bg-surface card-shadow card-shadow-hover transition-all duration-200 hover:-translate-y-1 relative">
-              <div className={`w-scale-md-10 h-scale-md-10 rounded-full ${step.color} text-white font-display font-bold !text-label-md flex items-center justify-center mb-scale-sm-5`}>{step.n}</div>
+          ].map((step, idx) => (
+            <article
+              key={step.n}
+              className="reveal group p-scale-sm-6 rounded-2xl border border-outline bg-surface card-shadow card-shadow-hover hover:border-primary/20 relative"
+              style={{ "--reveal-delay": `${idx * 80}ms` } as CSSProperties}
+            >
+              <div className={`w-scale-md-10 h-scale-md-10 rounded-full ${step.color} text-white font-display font-bold !text-label-md flex items-center justify-center mb-scale-sm-5 transition-transform duration-300 group-hover:scale-110`}>{step.n}</div>
               <h3 className="text-headline-sm text-primary">{step.title}</h3>
               <p className="para-text-4 !text-muted-gray mt-scale-sm-2 !leading-relaxed">{step.desc}</p>
             </article>
@@ -27,7 +33,7 @@ export default function VerificationProcessSection() {
         </div>
 
         {/* Verification Callout */}
-        <div className="rounded-2xl border border-outline bg-surface overflow-hidden card-shadow grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div className="reveal-scale rounded-2xl border border-outline bg-surface overflow-hidden card-shadow grid grid-cols-1 lg:grid-cols-12 items-center">
           <div className="lg:col-span-5 aspect-[4/3] lg:aspect-auto h-full">
             <img
               src="/images/business-compliance.jpg"

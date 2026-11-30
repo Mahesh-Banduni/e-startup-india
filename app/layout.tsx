@@ -32,8 +32,15 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${manrope.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <head>
+        {/* Enable JS-gated scroll reveals before first paint */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js');",
+          }}
+        />
         {/* Iconify Icons */}
         <script
           src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"

@@ -1,8 +1,10 @@
+import type { CSSProperties } from "react";
+
 export default function EligibleSpecializationsSection() {
   return (
     <section className="py-scale-lg-20 bg-secondary border-y border-outline">
       <div className="max-w-7xl mx-auto px-scale-md-12">
-        <div className="text-center max-w-3xl mx-auto mb-scale-md-14">
+        <div className="reveal text-center max-w-3xl mx-auto mb-scale-md-14">
           <span className="font-label !text-label-xs font-bold uppercase tracking-wider text-primary bg-white border border-outline px-scale-sm-3 py-1 rounded-full">
             Eligible Specializations
           </span>
@@ -26,12 +28,13 @@ export default function EligibleSpecializationsSection() {
             { icon: "lucide:lightbulb", iconColor: "text-tertiary", title: "Startup Mentors", sub: "Incubation & Scaling" },
             { icon: "lucide:target", iconColor: "text-primary", title: "Marketing Consultants", sub: "Growth & GTM" },
             { icon: "lucide:shield", iconColor: "text-accent", title: "IP Consultants", sub: "Trademarks & Patents" },
-          ].map((p) => (
+          ].map((p, idx) => (
             <article
               key={p.title}
-              className="min-h-40 p-scale-sm-4 rounded-2xl bg-white border border-outline text-center flex flex-col items-center justify-center card-shadow-hover transition-all duration-200 hover:-translate-y-1 hover:border-primary/20"
+              className="reveal group min-h-40 p-scale-sm-4 rounded-2xl bg-white border border-outline text-center flex flex-col items-center justify-center card-shadow-hover hover:border-primary/20"
+              style={{ "--reveal-delay": `${(idx % 5) * 60}ms` } as CSSProperties}
             >
-              <div className={`w-scale-md-12 h-scale-md-12 rounded-full bg-secondary ${p.iconColor} flex items-center justify-center mb-scale-sm-3`}>
+              <div className={`w-scale-md-12 h-scale-md-12 rounded-full bg-secondary ${p.iconColor} flex items-center justify-center mb-scale-sm-3 transition-transform duration-300 group-hover:scale-110`}>
                 {/* @ts-expect-error iconify-icon is a web component */}
                 <iconify-icon icon={p.icon} className="!text-headline-lg" />
               </div>

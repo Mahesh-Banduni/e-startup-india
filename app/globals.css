@@ -161,35 +161,139 @@ h1, h2, h3, h4,
    app/layout.tsx), so content stays visible without JavaScript. */
 .js .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(20px);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js .reveal-fade {
+  opacity: 0;
+  transform: none;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .js .reveal-left {
-  transform: translateX(-36px);
+  opacity: 0;
+  transform: translateX(-24px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 .js .reveal-right {
-  transform: translateX(36px);
+  opacity: 0;
+  transform: translateX(24px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js .reveal-scale {
+  opacity: 0;
+  transform: scale(0.96) translateY(12px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 .js .reveal-visible {
   opacity: 1;
-  transform: translate(0, 0);
+  transform: translate(0, 0) scale(1);
 }
 
 /* Page transition: app/template.tsx re-mounts on every navigation */
 .page-enter {
-  animation: page-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: page-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Mobile navigation drawer entrance */
+.mobile-drawer-enter {
+  animation: mobile-drawer-enter 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mobile-drawer-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Gentle floating micro-animation for hero floating badges */
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Subtle pulse for live indicator dots */
+.animate-pulse-subtle {
+  animation: pulse-subtle 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.25);
+  }
+}
+
+/* Floating action bar entrance */
+.floating-actions-enter {
+  animation: floating-actions-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+@keyframes floating-actions-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Multi-step form panel transition */
+.step-enter {
+  animation: step-enter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -300,24 +404,36 @@ h1, h2, h3, h4,
   bottom: -6px;
   height: 2px;
   width: 100%;
-  background: var(--blue);
+  background: var(--color-accent);
+  border-radius: 9999px;
   transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-link:hover::after {
   transform: scaleX(1);
+  transform-origin: left;
 }
 
 .nav-link.active::after,
 .nav-link[aria-current="page"]::after {
   transform: scaleX(1);
+  transform-origin: left;
 }
 
 .nav-link.active,
 .nav-link[aria-current="page"] {
-  color: var(--ink);
+  color: var(--color-primary);
+}
+
+/* Subtle icon nudge inside interactive buttons */
+.btn-interactive iconify-icon {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-interactive:hover iconify-icon {
+  transform: translateX(2px);
 }
 
 /* FAQ accordion: ease the answer in when a question is opened */
@@ -361,14 +477,21 @@ section[id] {
   }
 
   .js .reveal,
+  .js .reveal-fade,
   .js .reveal-left,
-  .js .reveal-right {
+  .js .reveal-right,
+  .js .reveal-scale {
     opacity: 1;
     transform: none;
     transition: none;
   }
 
-  .page-enter {
+  .page-enter,
+  .mobile-drawer-enter,
+  .animate-float-slow,
+  .animate-pulse-subtle,
+  .floating-actions-enter,
+  .step-enter {
     animation: none;
   }
 
@@ -376,8 +499,14 @@ section[id] {
     animation: none;
   }
 
-  .nav-link::after {
+  .nav-link::after,
+  .btn-interactive iconify-icon,
+  .card-shadow-hover {
     transition: none;
+  }
+
+  .card-shadow-hover:hover {
+    transform: none;
   }
 }
 
@@ -511,8 +640,9 @@ section[id] {
   box-shadow: var(--shadow-card);
 }
 .card-shadow-hover {
-  transition: box-shadow var(--duration-hover-lift) var(--ease-hover-lift),
-              transform var(--duration-hover-lift) var(--ease-hover-lift);
+  transition: box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .card-shadow-hover:hover {
   box-shadow: var(--shadow-card-hover);

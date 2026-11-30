@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Button } from "../ui";
 
 export default function RegisterProfessionalHeroSection() {
@@ -6,9 +7,9 @@ export default function RegisterProfessionalHeroSection() {
       <div className="max-w-7xl mx-auto px-scale-md-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-scale-md-14 items-center">
           {/* Hero Left */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 reveal-left">
             <div className="inline-flex items-center gap-scale-sm-2 bg-secondary border border-outline px-scale-sm-3.5 py-1.5 rounded-full font-label !text-label-xs text-primary font-bold mb-scale-sm-4">
-              <span className="w-2 h-2 rounded-full bg-tertiary" />
+              <span className="animate-pulse-subtle w-2 h-2 rounded-full bg-tertiary" />
               Independent Consultant &amp; Referral Partner Network
             </div>
             <h1 className="text-display-lg-mobile md:text-headline-xl lg:text-display-lg text-primary tracking-tight leading-tight text-balance">
@@ -83,12 +84,15 @@ export default function RegisterProfessionalHeroSection() {
           </div>
 
           {/* Hero Right */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative rounded-2xl overflow-hidden border border-outline shadow-xl bg-surface-variant aspect-[4/3]">
+          <div
+            className="lg:col-span-5 relative reveal-right"
+            style={{ "--reveal-delay": "120ms" } as CSSProperties}
+          >
+            <div className="group relative rounded-2xl overflow-hidden border border-outline shadow-xl bg-surface-variant aspect-[4/3]">
               <img
                 src="/images/professional-registration.jpg"
                 alt="Indian legal advisor representing a professional advisory practice"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 p-scale-sm-4 rounded-xl bg-white/95 backdrop-blur-md border border-outline shadow-lg">

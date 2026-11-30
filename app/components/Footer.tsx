@@ -44,7 +44,7 @@ export default function Footer() {
                   key={s.label}
                   href="#"
                   aria-label={s.label}
-                  className="w-scale-sm-9 h-scale-sm-9 rounded-lg bg-white/5 hover:bg-accent text-white/80 hover:text-white flex items-center justify-center transition-colors"
+                  className="w-scale-sm-9 h-scale-sm-9 rounded-lg bg-white/5 hover:bg-accent text-white/80 hover:text-white flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
                 >
                   {/* @ts-expect-error iconify-icon is a web component */}
                   <iconify-icon icon={s.icon} />
@@ -59,12 +59,12 @@ export default function Footer() {
               Quick Links
             </h4>
             <ul className="mt-scale-sm-5 space-y-scale-sm-3 para-text-4 !text-white/70">
-              <li><Link href="/about" className="hover:text-accent transition-colors">About Us</Link></li>
-              <li><Link href="/services" className="hover:text-accent transition-colors">Our Services</Link></li>
-              <li><Link href="/#process" className="hover:text-accent transition-colors">Compliance Guide</Link></li>
-              <li><Link href="/contact" className="hover:text-accent transition-colors">Client Reviews</Link></li>
-              <li><Link href="/#why-choose-us" className="hover:text-accent transition-colors">Why Choose Us</Link></li>
-              <li><Link href="/register-professional" className="hover:text-accent transition-colors">Join as Professional</Link></li>
+              <li><Link href="/about" className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200">About Us</Link></li>
+              <li><Link href="/services" className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200">Our Services</Link></li>
+              <li><Link href="/#process" className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200">Compliance Guide</Link></li>
+              <li><Link href="/contact" className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200">Client Reviews</Link></li>
+              <li><Link href="/#why-choose-us" className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200">Why Choose Us</Link></li>
+              <li><Link href="/register-professional" className="inline-block hover:text-accent hover:translate-x-0.5 transition-all duration-200">Join as Professional</Link></li>
             </ul>
           </div>
 
