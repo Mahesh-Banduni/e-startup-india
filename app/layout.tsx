@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
+import FloatingContactActions from "./components/FloatingContactActions";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -41,6 +42,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-surface text-charcoal font-body antialiased selection:bg-accent/20 selection:text-primary">
         {children}
+        <FloatingContactActions />
       </body>
     </html>
   );

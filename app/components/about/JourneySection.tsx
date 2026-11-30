@@ -1,15 +1,15 @@
 export default function JourneySection() {
   return (
     <section className="py-scale-lg-20 bg-secondary border-y border-outline">
-      <div className="max-w-7xl mx-auto px-scale-lg-12">
+      <div className="max-w-7xl mx-auto px-scale-md-12">
         <div className="max-w-2xl mx-auto text-center mb-scale-lg-16">
-          <span className="font-label text-label-xs uppercase tracking-wider text-primary font-bold bg-white border border-outline px-scale-sm-3 py-1 rounded-full">
+          <span className="font-label !text-label-xs uppercase tracking-wider text-primary font-bold bg-white border border-outline px-scale-sm-3 py-1 rounded-full">
             15+ YEARS OF INSTITUTIONAL EXCELLENCE
           </span>
-          <h2 className="font-display font-bold text-headline-xl text-primary mt-scale-sm-3">
+          <h2 className="text-headline-xl text-primary mt-scale-sm-3">
             Our Journey &amp; Milestones
           </h2>
-          <p className="font-body text-body-md text-muted-gray mt-scale-sm-2">
+          <p className="para-text-3 !text-muted-gray mt-scale-sm-2">
             From a boutique corporate law practice in Connaught Place to
             India&apos;s premier startup facilitator.
           </p>
@@ -43,20 +43,20 @@ export default function JourneySection() {
           ].map((m) => (
             <div
               key={m.year}
-              className="p-scale-sm-6 rounded-xl bg-white border border-outline card-shadow flex flex-col justify-between"
+              className="p-scale-sm-6 rounded-2xl bg-white border border-outline card-shadow card-shadow-hover transition-all duration-200 hover:-translate-y-1 flex h-full flex-col justify-between"
             >
               <div>
-                <span className="inline-block px-scale-sm-3 py-1 rounded-md bg-secondary text-primary font-mono font-bold text-label-sm border border-outline mb-scale-sm-4">
+                <span className="inline-block px-scale-sm-3 py-1 rounded-md bg-secondary text-primary font-mono font-bold !text-label-sm border border-outline mb-scale-sm-4">
                   {m.year}
                 </span>
-                <h3 className="font-display font-bold text-headline-sm text-primary">
+                <h3 className="text-headline-sm text-primary">
                   {m.title}
                 </h3>
-                <p className="font-body text-body-xs text-muted-gray mt-scale-sm-2 leading-relaxed">
+                <p className="para-text-5 !text-muted-gray mt-scale-sm-2 !leading-relaxed">
                   {m.desc}
                 </p>
               </div>
-              <div className="pt-scale-sm-4 mt-scale-sm-6 border-t border-outline flex items-center gap-scale-sm-2 text-primary font-label text-label-xs font-semibold">
+              <div className="pt-scale-sm-4 mt-scale-sm-6 border-t border-outline flex items-center gap-scale-sm-2 text-primary font-label !text-label-xs font-semibold">
                 {/* @ts-expect-error iconify-icon is a web component */}
                 <iconify-icon icon="lucide:check" className="text-tertiary" />
                 <span>{m.badge}</span>

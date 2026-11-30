@@ -3,7 +3,7 @@ import { Button } from "../ui";
 export default function ProfessionalNetworkSection() {
   return (
     <section className="py-scale-lg-20 bg-white">
-      <div className="max-w-7xl mx-auto px-scale-lg-12">
+      <div className="max-w-7xl mx-auto px-scale-md-12">
         <div className="rounded-2xl bg-primary text-white p-scale-md-14 relative overflow-hidden">
           <div className="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
             {/* @ts-expect-error iconify-icon is a web component */}
@@ -13,7 +13,7 @@ export default function ProfessionalNetworkSection() {
             />
           </div>
           <div className="max-w-3xl relative z-10">
-            <span className="inline-flex items-center gap2 px3 py1 rounded-full bg-white/10 text-white font-label text-label-xs font-bold border border-white/20 mb-scale-sm-4">
+            <span className="inline-flex items-center gap-scale-sm-2 px-scale-sm-3 py-scale-sm-1.5 rounded-full bg-white/10 text-white font-label !text-label-xs font-bold border border-white/20 mb-scale-sm-4">
               {/* @ts-expect-error iconify-icon is a web component */}
               <iconify-icon
                 icon="lucide:handshake"
@@ -21,10 +21,10 @@ export default function ProfessionalNetworkSection() {
               />
               Pan-India Partner Ecosystem
             </span>
-            <h2 className="font-display font-bold text-headline-xl text-white">
+            <h2 className="text-headline-xl text-white">
               Are You a Practicing CA, CS, or Corporate Attorney?
             </h2>
-            <p className="mt-scale-sm-4 font-body text-body-md text-white/80 leading-relaxed">
+            <p className="mt-scale-sm-4 para-text-3 !text-white/80 !leading-relaxed">
               Join EStartUp India&apos;s verified professional referral and
               advisory network. Empanel your independent practice to
               collaborate on high-growth startup mandates across 28 states

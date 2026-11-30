@@ -6,20 +6,20 @@ export default function AccreditationsSection() {
           <div className="lg:col-span-5 order-2 lg:order-1">
             <div className="relative rounded-2xl overflow-hidden border border-outline shadow-xl aspect-[4/3]">
               <img
-                src="/images/business-compliance.jpg"
+                src="/images/about-legal-certified.jpg"
                 alt="ISO compliance certifications and DPIIT recognition awards"
                 className="w-full h-full object-cover"
               />
             </div>
           </div>
           <div className="lg:col-span-7 order-1 lg:order-2">
-            <span className="font-label text-label-xs uppercase tracking-wider text-primary font-bold bg-white border border-outline px-scale-sm-3 py-1 rounded-full">
+            <span className="font-label !text-label-xs uppercase tracking-wider text-primary font-bold bg-white border border-outline px-scale-sm-3 py-1 rounded-full">
               CREDENTIALS &amp; ACCREDITATIONS
             </span>
-            <h2 className="font-display font-bold text-headline-xl text-primary mt-scale-sm-3">
+            <h2 className="text-headline-xl text-primary mt-scale-sm-3">
               Certified by India&apos;s Leading Regulatory Authorities
             </h2>
-            <p className="font-body text-body-md text-muted-gray mt-scale-sm-2 leading-relaxed">
+            <p className="para-text-3 !text-muted-gray mt-scale-sm-2 !leading-relaxed">
               Our firm practices under stringent statutory accreditations to
               guarantee corporate governance and legal adherence.
             </p>
@@ -58,14 +58,14 @@ export default function AccreditationsSection() {
                     {/* @ts-expect-error iconify-icon is a web component */}
                     <iconify-icon
                       icon={acc.icon}
-                      className={`${acc.iconColor} text-headline-sm`}
+                      className={`${acc.iconColor} !text-headline-sm`}
                     />
                   </div>
                   <div>
-                    <h4 className="font-display font-bold text-label-sm text-primary">
+                    <h4 className="text-label-sm text-primary">
                       {acc.title}
                     </h4>
-                    <p className="font-body text-body-xs text-muted-gray mt-0.5">
+                    <p className="para-text-5 !text-muted-gray mt-0.5">
                       {acc.desc}
                     </p>
                   </div>

@@ -89,88 +89,7 @@
   --color-navy-deep: var(--color-navy-deep);
 }
 
-/* ==========================================================================
-   Fluid type scale
-   ==========================================================================
-
-   Every text-* utility resolves to a clamp() value so font sizes scale
-   smoothly across ALL screen widths instead of jumping at breakpoints:
-
-     - minimum size on small phones (360px)
-     - maximum size on desktop (1536px, matching the 1400px content width)
-
-   One size per role, used consistently on every page:
-     text-4xl  page titles (h1)
-     text-3xl  section headings (h2)
-     text-2xl  item headings inside alternating rows (h2)
-     text-lg   card / list headings (h3) + lead paragraphs
-     text-base compact UI text (FAQ summaries, form controls)
-     text-sm   body copy, buttons, nav
-     text-xs   tags, labels, fine print
-
-   Because the tokens are fluid, no sm:/md:/lg: font-size overrides are
-   needed anywhere in the markup. Explicit leading-* classes still win
-   over the token line heights, exactly like before. */
-
-@theme {
-  --text-xs: clamp(0.75rem, 0.7208rem + 0.13vw, 0.8438rem);
-  --text-xs--line-height: 1.33;
-  --text-sm: clamp(0.875rem, 0.8368rem + 0.17vw, 1rem);
-  --text-sm--line-height: 1.43;
-  --text-base: clamp(0.9375rem, 0.8992rem + 0.17vw, 1.0625rem);
-  --text-base--line-height: 1.5;
-  --text-lg: clamp(1.0625rem, 1.004rem + 0.26vw, 1.25rem);
-  --text-lg--line-height: 1.55;
-  --text-xl: clamp(1.25rem, 1.1735rem + 0.34vw, 1.5rem);
-  --text-xl--line-height: 1.4;
-  --text-2xl: clamp(1.5rem, 1.3853rem + 0.51vw, 1.875rem);
-  --text-2xl--line-height: 1.33;
-  --text-3xl: clamp(1.75rem, 1.5205rem + 1.02vw, 2.5rem);
-  --text-3xl--line-height: 1.29;
-  --text-4xl: clamp(2.125rem, 1.7808rem + 1.53vw, 3.25rem);
-  --text-4xl--line-height: 1.11;
-  --text-5xl: clamp(2.5rem, 2.041rem + 2.04vw, 4rem);
-  --text-5xl--line-height: 1;
-}
-
-/* ==========================================================================
-   Design System Font Size Tokens (EStartUp India Typography)
-   ========================================================================== */
-@theme {
-  /* Design system typography scale (Poppins display + Inter body) */
-  --font-size-display-lg: 50px;
-  --font-size-display-lg-line-height: 60px;
-  --font-size-display-lg-mobile: 32px;
-  --font-size-display-lg-mobile-line-height: 40px;
-  --font-size-headline-xl: 38px;
-  --font-size-headline-xl-line-height: 46px;
-  --font-size-headline-xl-mobile: 28px;
-  --font-size-headline-xl-mobile-line-height: 36px;
-  --font-size-headline-lg: 30px;
-  --font-size-headline-lg-line-height: 38px;
-  --font-size-headline-lg-mobile: 24px;
-  --font-size-headline-lg-mobile-line-height: 32px;
-  --font-size-headline-md: 22px;
-  --font-size-headline-md-line-height: 30px;
-  --font-size-headline-sm: 18px;
-  --font-size-headline-sm-line-height: 26px;
-  --font-size-body-lg: 18px;
-  --font-size-body-lg-line-height: 28px;
-  --font-size-body-md: 16px;
-  --font-size-body-md-line-height: 26px;
-  --font-size-body-sm: 14px;
-  --font-size-body-sm-line-height: 22px;
-  --font-size-body-xs: 12px;
-  --font-size-body-xs-line-height: 18px;
-  --font-size-label-lg: 16px;
-  --font-size-label-lg-line-height: 24px;
-  --font-size-label-md: 14px;
-  --font-size-label-md-line-height: 20px;
-  --font-size-label-sm: 12px;
-  --font-size-label-sm-line-height: 16px;
-  --font-size-label-xs: 10px;
-  --font-size-label-xs-line-height: 14px;
-}
+/* Paragraphs use para-text utilities. Headings use semantic elements and the typography utilities below where a deliberate size is needed. */
 
 * {
   border-color: var(--line);
@@ -471,93 +390,73 @@ section[id] {
    EStartUp India Design System Component Styles
    ========================================================================== */
 
-/* Typography utility classes matching the design system */
-.text-display-lg {
-  font-size: 50px;
-  line-height: 60px;
+/* Typography utilities scale fluidly from small phones to wide desktop screens. */
+@utility text-display-lg {
+  font-size: clamp(2rem, calc(1.656rem + 1.53vw), 3.125rem);
+  line-height: 1.2;
   letter-spacing: -1px;
   font-weight: 700;
 }
-.text-display-lg-mobile {
-  font-size: 32px;
-  line-height: 40px;
+@utility text-display-lg-mobile {
+  font-size: clamp(1.875rem, calc(1.799rem + 0.34vw), 2.125rem);
+  line-height: 1.2;
   letter-spacing: -0.5px;
   font-weight: 700;
 }
-.text-headline-xl {
-  font-size: 38px;
-  line-height: 46px;
+@utility text-headline-xl {
+  font-size: clamp(1.75rem, calc(1.559rem + 0.85vw), 2.375rem);
+  line-height: 1.22;
   letter-spacing: -0.5px;
   font-weight: 700;
 }
-.text-headline-xl-mobile {
-  font-size: 28px;
-  line-height: 36px;
+@utility text-headline-xl-mobile {
+  font-size: clamp(1.5rem, calc(1.424rem + 0.34vw), 1.75rem);
+  line-height: 1.29;
   letter-spacing: -0.25px;
   font-weight: 700;
 }
-.text-headline-lg {
-  font-size: 30px;
-  line-height: 38px;
+@utility text-headline-lg {
+  font-size: clamp(1.5rem, calc(1.385rem + 0.51vw), 1.875rem);
+  line-height: 1.27;
   letter-spacing: -0.25px;
   font-weight: 600;
 }
-.text-headline-lg-mobile {
-  font-size: 24px;
-  line-height: 32px;
+@utility text-headline-lg-mobile {
+  font-size: clamp(1.375rem, calc(1.337rem + 0.17vw), 1.5rem);
+  line-height: 1.33;
   font-weight: 600;
 }
-.text-headline-md {
-  font-size: 22px;
-  line-height: 30px;
+@utility text-headline-md {
+  font-size: clamp(1.25rem, calc(1.212rem + 0.17vw), 1.375rem);
+  line-height: 1.36;
   font-weight: 600;
 }
-.text-headline-sm {
-  font-size: 18px;
-  line-height: 26px;
+@utility text-headline-sm {
+  font-size: clamp(1.0625rem, calc(1.043rem + 0.085vw), 1.125rem);
+  line-height: 1.45;
   font-weight: 600;
 }
-.text-body-lg {
-  font-size: 18px;
-  line-height: 28px;
-  font-weight: 400;
-}
-.text-body-md {
-  font-size: 16px;
-  line-height: 26px;
-  font-weight: 400;
-}
-.text-body-sm {
-  font-size: 14px;
-  line-height: 22px;
-  font-weight: 400;
-}
-.text-body-xs {
-  font-size: 12px;
-  line-height: 18px;
-  font-weight: 400;
-}
-.text-label-lg {
-  font-size: 16px;
-  line-height: 24px;
+@utility text-label-lg {
+  font-size: clamp(0.875rem, calc(0.837rem + 0.17vw), 1rem);
+  line-height: 1.5;
   letter-spacing: 0.2px;
   font-weight: 600;
 }
-.text-label-md {
-  font-size: 14px;
-  line-height: 20px;
+@utility text-label-md {
+  font-size: clamp(0.8125rem, calc(0.793rem + 0.085vw), 0.875rem);
+  line-height: 1.43;
   letter-spacing: 0.1px;
   font-weight: 600;
 }
-.text-label-sm {
-  font-size: 12px;
-  line-height: 16px;
+@utility text-label-sm {
+  font-size: clamp(0.75rem, calc(0.731rem + 0.085vw), 0.8125rem);
+  line-height: 1.33;
   letter-spacing: 0.5px;
   font-weight: 600;
 }
-.text-label-xs {
-  font-size: 10px;
-  line-height: 14px;
+@utility text-label-xs {
+  font-size: clamp(0.625rem, calc(0.606rem + 0.085vw), 0.6875rem);
+  line-height: 1.4;
   letter-spacing: 0.8px;
   font-weight: 700;
 }
@@ -1689,10 +1588,10 @@ section[id] {
   h1,
   .h1 {
     @apply font-display font-bold text-primary text-balance
-      text-[24px] leading-[30px] tracking-[-0.035em]
-      sm:text-[26px] sm:leading-[32px]
-      md:text-[28px] md:leading-[38px]
-      lg:text-[32px] lg:leading-[42px]
+      text-[26px] leading-[30px] tracking-[-0.035em]
+      sm:text-[28px] sm:leading-[32px]
+      md:text-[32px] md:leading-[38px]
+      lg:text-[34px] lg:leading-[42px]
       xl:text-[36px] xl:leading-[48px];
   }
 

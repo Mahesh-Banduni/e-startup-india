@@ -8,7 +8,7 @@ type LabelProps = Omit<ComponentProps<"label">, "children" | "className"> & {
 };
 
 const variantClasses = {
-  default: "mb-scale-sm-2 block font-label text-label-sm font-semibold text-charcoal",
+  default: "mb-scale-sm-2 block font-label !text-label-sm font-semibold text-charcoal",
   plain: "",
 };
 

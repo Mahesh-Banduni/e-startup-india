@@ -1,3 +1,5 @@
+import { Button } from "../ui";
+
 export default function AboutHeroSection() {
   return (
     <section className="py-scale-lg-24 bg-surface relative overflow-hidden">
@@ -5,34 +7,44 @@ export default function AboutHeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-scale-md-16 items-center">
           {/* Left Column */}
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-scale-sm-2 bg-secondary border border-outline px-scale-sm-3.5 py-scale-sm-1.5 rounded-full font-label text-label-xs text-primary font-bold mb-scale-sm-4">
+            <div className="inline-flex items-center gap-scale-sm-2 bg-secondary border border-outline px-scale-sm-3.5 py-scale-sm-1.5 rounded-full font-label !text-label-xs text-primary font-bold mb-scale-sm-4">
               {/* @ts-expect-error iconify-icon is a web component */}
               <iconify-icon icon="lucide:award" className="text-accent" />
               Our Mission &amp; Heritage
             </div>
-            <h1 className="font-display font-bold text-display-lg-mobile md:text-headline-xl lg:text-display-lg text-primary tracking-tight leading-tight text-balance">
+            <h1 className="text-display-lg-mobile md:text-headline-xl lg:text-display-lg text-primary tracking-tight leading-tight text-balance">
               Empowering India&apos;s next generation of builders.
             </h1>
-            <p className="mt-scale-sm-6 font-body text-body-lg text-muted-gray leading-relaxed text-pretty">
+            <p className="mt-scale-sm-6 para-text-2 !text-muted-gray !leading-relaxed text-pretty">
               EStartUp India was founded with one clear ambition: to remove
               the friction, opacity, and bureaucratic latency from launching
               and operating a business in India. Over the last 15+ years, we
               have evolved into India&apos;s foremost corporate consultancy.
             </p>
+            <div className="mt-scale-sm-6 flex flex-col sm:flex-row gap-scale-sm-3">
+              <Button href="/services" size="lg" className="font-bold">
+                Explore our services
+                {/* @ts-expect-error iconify-icon is a web component */}
+                <iconify-icon icon="lucide:arrow-right" />
+              </Button>
+              <Button href="/contact" variant="secondary" size="lg">
+                Talk to our team
+              </Button>
+            </div>
             <div className="mt-scale-sm-8 grid grid-cols-2 gap-scale-sm-4">
               <div className="p-scale-sm-4 rounded-xl border border-outline bg-secondary">
-                <span className="font-display font-bold text-headline-lg text-primary">
+                <span className="font-display font-bold !text-headline-lg text-primary">
                   10,000+
                 </span>
-                <p className="font-body text-body-xs text-muted-gray mt-1">
+                <p className="para-text-5 !text-muted-gray mt-1">
                   Startups incorporated across 28 states
                 </p>
               </div>
               <div className="p-scale-sm-4 rounded-xl border border-outline bg-secondary">
-                <span className="font-display font-bold text-headline-lg text-tertiary">
+                <span className="font-display font-bold !text-headline-lg text-tertiary">
                   99.4%
                 </span>
-                <p className="font-body text-body-xs text-muted-gray mt-1">
+                <p className="para-text-5 !text-muted-gray mt-1">
                   Government filing approval rate
                 </p>
               </div>
@@ -56,14 +68,14 @@ export default function AboutHeroSection() {
                 {/* @ts-expect-error iconify-icon is a web component */}
                 <iconify-icon
                   icon="lucide:shield-check"
-                  className="text-tertiary text-headline-sm"
+                  className="text-tertiary !text-headline-sm"
                 />
               </div>
               <div>
-                <p className="font-display font-bold text-primary font-label text-label-md">
+                <p className="font-display font-bold text-primary font-label !text-label-md">
                   150+ Full-Time Specialists
                 </p>
-                <p className="font-body text-body-xs text-muted-gray">
+                <p className="para-text-5 !text-muted-gray">
                   CAs, CSs, Legal Advocates &amp; Valuers
                 </p>
               </div>

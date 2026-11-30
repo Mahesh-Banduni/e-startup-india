@@ -4,19 +4,19 @@ export default function CorporateInfrastructureSection() {
       <div className="max-w-7xl mx-auto px-scale-md-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-scale-lg-16 items-center">
           <div className="lg:col-span-6">
-            <span className="font-label text-label-xs uppercase tracking-wider text-primary font-bold bg-secondary border border-outline px-scale-sm-3 py-1 rounded-full">
+            <span className="font-label !text-label-xs uppercase tracking-wider text-primary font-bold bg-secondary border border-outline px-scale-sm-3 py-1 rounded-full">
               CORPORATE INFRASTRUCTURE
             </span>
-            <h2 className="font-display font-bold text-headline-xl text-primary mt-scale-sm-3">
+            <h2 className="text-headline-xl text-primary mt-scale-sm-3">
               Institutional Capacity Built for Serious Founders
             </h2>
-            <p className="font-body text-body-md text-muted-gray mt-scale-sm-3 leading-relaxed">
+            <p className="para-text-3 !text-muted-gray mt-scale-sm-3 !leading-relaxed">
               Operating out of state-of-the-art corporate offices in
               Connaught Place, New Delhi, our multi-disciplinary firm houses
               dedicated desks for ROC Corporate Filings, Direct Taxes, IP
               Litigation, and Capital Advisory.
             </p>
-            <div className="mt-scale-sm-8 space-y-scale-sm-4 font-body text-body-sm">
+            <div className="mt-scale-sm-8 space-y-scale-sm-4 para-text-4">
               {[
                 {
                   icon: "lucide:server",
@@ -39,18 +39,18 @@ export default function CorporateInfrastructureSection() {
               ].map((f) => (
                 <div
                   key={f.title}
-                  className="flex items-start gap-scale-sm-3.5 p-scale-sm-3.5 rounded-lg border border-outline bg-surface"
+                  className="flex items-start gap-scale-sm-3.5 p-scale-sm-4 rounded-xl border border-outline bg-surface card-shadow-hover transition-all duration-200 hover:border-primary/20"
                 >
                   {/* @ts-expect-error iconify-icon is a web component */}
                   <iconify-icon
                     icon={f.icon}
-                    className={`${f.iconColor} text-headline-sm shrink-0 mt-0.5`}
+                    className={`${f.iconColor} !text-headline-sm shrink-0 mt-0.5`}
                   />
                   <div>
-                    <h4 className="font-display font-bold text-label-md text-primary">
+                    <h4 className="text-label-md text-primary">
                       {f.title}
                     </h4>
-                    <p className="text-body-xs text-muted-gray mt-0.5">
+                    <p className="para-text-5 !text-muted-gray mt-0.5">
                       {f.desc}
                     </p>
                   </div>
@@ -61,7 +61,7 @@ export default function CorporateInfrastructureSection() {
           <div className="lg:col-span-6 mt-scale-sm-6 lg:mt-0">
             <div className="relative rounded-2xl overflow-hidden border border-outline shadow-xl aspect-[16/9] lg:aspect-[4/3]">
               <img
-                src="/images/intellectual-property.jpg"
+                src="/images/office.jpg"
                 alt="Modern corporate facilities of EStartUp India in Connaught Place New Delhi"
                 className="w-full h-full object-cover"
               />
@@ -69,14 +69,14 @@ export default function CorporateInfrastructureSection() {
               <div className="absolute bottom-3 sm:bottom-5 left-3 sm:left-5 right-3 sm:right-5 p-scale-sm-4 rounded-xl bg-white/95 backdrop-blur-md border border-outline shadow-lg">
                 <div className="flex items-center justify-between gap-scale-sm-3 font-body">
                   <div>
-                    <h5 className="font-display font-bold text-body-sm text-primary">
+                    <h5 className="text-body-sm text-primary">
                       Connaught Place Corporate Floor
                     </h5>
-                    <p className="text-body-xs text-muted-gray">
+                    <p className="para-text-5 !text-muted-gray">
                       New Delhi 110001 • 150+ In-House Practitioners
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-tertiary font-bold font-label text-label-xs bg-secondary px-scale-sm-2.5 py-1 rounded shrink-0">
+                  <span className="inline-flex items-center gap-1 text-tertiary font-bold font-label !text-label-xs bg-secondary px-scale-sm-2.5 py-1 rounded shrink-0">
                     {/* @ts-expect-error iconify-icon is a web component */}
                     <iconify-icon icon="lucide:radio" /> Active HQ
                   </span>

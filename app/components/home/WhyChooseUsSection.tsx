@@ -13,13 +13,13 @@ export default function WhyChooseUsSection() {
       <div className="max-w-7xl mx-auto px-scale-md-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-scale-lg-16 items-center">
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-scale-sm-1.5 px-scale-sm-3 py-1 rounded-full bg-secondary border border-outline text-primary font-label text-label-xs font-bold uppercase tracking-wider mb-scale-sm-4">
+            <div className="inline-flex items-center gap-scale-sm-1.5 px-scale-sm-3 py-1 rounded-full bg-secondary border border-outline text-primary font-label !text-label-xs font-bold uppercase tracking-wider mb-scale-sm-4">
               {/* @ts-expect-error iconify-icon is a web component */}
               <iconify-icon icon="lucide:award" className="text-accent" />
               Our Advantage
             </div>
-            <h2 className="font-display font-bold text-headline-xl-mobile md:text-headline-xl text-primary tracking-tight">Why 10,000+ Founders Choose EStartUp India</h2>
-            <p className="mt-scale-sm-4 font-body text-body-md text-muted-gray leading-relaxed text-pretty">We combine institutional legal rigor with the speed and transparency that modern Indian entrepreneurs demand.</p>
+            <h2 className="text-headline-xl-mobile md:text-headline-xl text-primary tracking-tight">Why 10,000+ Founders Choose EStartUp India</h2>
+            <p className="mt-scale-sm-4 para-text-3 !text-muted-gray !leading-relaxed text-pretty">We combine institutional legal rigor with the speed and transparency that modern Indian entrepreneurs demand.</p>
             <div className="mt-scale-sm-8">
               <Button href="/about" size="lg" className="font-bold shadow-md">
                 <span>Read Our Story</span>
@@ -33,10 +33,10 @@ export default function WhyChooseUsSection() {
               <div key={point.title} className="bg-white rounded-xl p-scale-sm-6 border border-outline card-shadow card-shadow-hover transition-all duration-200">
                 <div className="w-scale-md-12 h-scale-md-12 rounded-lg bg-secondary flex items-center justify-center mb-scale-sm-4">
                   {/* @ts-expect-error iconify-icon is a web component */}
-                  <iconify-icon icon={point.icon} className={`${point.iconColor} text-headline-sm`} />
+                  <iconify-icon icon={point.icon} className={`${point.iconColor} !text-headline-sm`} />
                 </div>
-                <h3 className="font-display font-bold text-headline-sm text-primary">{point.title}</h3>
-                <p className="font-body text-body-sm text-muted-gray mt-scale-sm-2 leading-relaxed">{point.desc}</p>
+                <h3 className="text-headline-sm text-primary">{point.title}</h3>
+                <p className="para-text-4 !text-muted-gray mt-scale-sm-2 !leading-relaxed">{point.desc}</p>
               </div>
             ))}
           </div>

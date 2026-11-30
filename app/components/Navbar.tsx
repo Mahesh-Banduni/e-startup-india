@@ -34,19 +34,19 @@ export default function Navbar() {
             />
           </div>
           {/* <div className="flex flex-col">
-            <div className="flex items-center font-display font-extrabold text-base sm:text-headline-sm tracking-tight leading-none text-primary">
+            <div className="flex items-center font-display font-extrabold !text-headline-sm tracking-tight leading-none text-primary">
               <span>E</span>
               <span className="text-primary">STARTUP</span>
               <span className="text-tertiary ml-scale-sm-1.5">INDIA</span>
             </div>
-            <span className="font-label text-[10px] sm:text-label-xs text-muted-gray uppercase mt-scale-sm-1 tracking-wider">
+            <span className="font-label !text-label-xs text-muted-gray uppercase mt-scale-sm-1 tracking-wider">
               Innovate • Inspire • Grow
             </span>
           </div> */}
         </Link>
 
         {/* CENTER NAVIGATION LINKS (DESKTOP) */}
-        <nav className="hidden lg:flex items-center gap-scale-md-8 font-label text-label-md text-charcoal">
+        <nav className="hidden lg:flex items-center gap-scale-md-8 font-label !text-label-md text-charcoal">
           {navLinks.map((link) => {
             const isActive =
               link.href !== "/"
@@ -70,20 +70,20 @@ export default function Navbar() {
 
         {/* RIGHT ACTIONS */}
         <div className="flex items-center gap-scale-sm-4">
-          <Link
+          {/* <Link
             href="/contact"
-            className="hidden sm:inline-flex font-label text-label-md text-primary font-semibold hover:text-accent transition-colors px-scale-sm-3 py-scale-sm-2"
+            className="hidden sm:inline-flex font-label !text-label-md text-primary font-semibold hover:text-accent transition-colors px-scale-sm-3 py-scale-sm-2"
           >
             Sign In
-          </Link>
+          </Link> */}
           <Button
             href="/contact"
             size="md"
-            className="text-xs sm:text-label-md active:scale-95 shadow-md shadow-accent/20 shrink-0"
+            className="!text-label-md active:scale-95 shadow-md shadow-accent/20 shrink-0"
           >
             <span>Get Started</span>
             {/* @ts-expect-error iconify-icon is a web component */}
-            <iconify-icon icon="lucide:arrow-right" className="text-sm sm:text-base" />
+            <iconify-icon icon="lucide:arrow-right" className="!text-label-md" />
           </Button>
 
           {/* MOBILE MENU TOGGLE BUTTON */}
@@ -91,7 +91,7 @@ export default function Navbar() {
             type="button"
             variant="secondary"
             size="sm"
-            className="lg:hidden p2 rounded-lg"
+            className="lg:hidden p-scale-sm-2 rounded-lg"
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -99,7 +99,7 @@ export default function Navbar() {
             {/* @ts-expect-error iconify-icon is a web component */}
             <iconify-icon
               icon={mobileMenuOpen ? "lucide:x" : "lucide:menu"}
-              className="text-xl sm:text-2xl"
+              className="!text-headline-md"
             />
           </Button>
         </div>
@@ -108,7 +108,7 @@ export default function Navbar() {
       {/* MOBILE NAVIGATION DRAWER */}
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-outline bg-white/98 backdrop-blur-lg px-scale-sm-6 py-scale-sm-4 shadow-xl animate-in slide-in-from-top-2 duration-200">
-          <nav className="flex flex-col space-y-scale-sm-2 font-label text-body-md text-charcoal">
+          <nav className="flex flex-col space-y-scale-sm-2 font-label para-text-3 !text-charcoal">
             {navLinks.map((link) => {
               const isActive =
                 link.href !== "/"
@@ -131,7 +131,7 @@ export default function Navbar() {
             })}
           </nav>
           <div className="mt-scale-sm-4 pt-scale-sm-4 border-t border-outline flex flex-col sm:flex-row gap-scale-sm-2.5">
-            <Button
+            {/* <Button
               href="/contact"
               onClick={() => setMobileMenuOpen(false)}
               variant="secondary"
@@ -139,7 +139,7 @@ export default function Navbar() {
               className="text-center"
             >
               Sign In
-            </Button>
+            </Button> */}
             <Button
               href="/contact"
               onClick={() => setMobileMenuOpen(false)}

@@ -17,16 +17,16 @@ export default function Footer() {
                 />
               </div>
               {/* <div className="flex flex-col">
-                <span className="font-display font-bold text-headline-sm tracking-tight leading-none text-white">
+                <span className="font-display font-bold !text-headline-sm tracking-tight leading-none text-white">
                   E<span className="text-white">STARTUP</span>{" "}
                   <span className="text-white">INDIA</span>
                 </span>
-                <span className="font-label text-label-xs text-white/70 uppercase mt-0.5">
+                <span className="font-label !text-label-xs text-white/70 uppercase mt-0.5">
                   Innovate • Inspire • Grow
                 </span>
               </div> */}
             </div>
-            <p className="mt-scale-sm-5 font-body text-body-sm text-white/70 max-w-sm leading-relaxed">
+            <p className="mt-scale-sm-5 para-text-4 !text-white/70 max-w-sm !leading-relaxed">
               EStartup India is a premier startup consultancy in India,
               empowering entrepreneurs with seamless company registration,
               Startup India DPIIT recognition, tax compliance, and funding
@@ -55,10 +55,10 @@ export default function Footer() {
 
           {/* Column 2: Quick Links */}
           <div className="lg:col-span-2">
-            <h4 className="font-display font-bold font-label text-label-lg text-white tracking-wide">
+            <h4 className="font-label text-label-lg text-white tracking-wide">
               Quick Links
             </h4>
-            <ul className="mt-scale-sm-5 space-y-scale-sm-3 font-body text-body-sm text-white/70">
+            <ul className="mt-scale-sm-5 space-y-scale-sm-3 para-text-4 !text-white/70">
               <li><Link href="/about" className="hover:text-accent transition-colors">About Us</Link></li>
               <li><Link href="/services" className="hover:text-accent transition-colors">Our Services</Link></li>
               <li><Link href="/#process" className="hover:text-accent transition-colors">Compliance Guide</Link></li>
@@ -70,13 +70,13 @@ export default function Footer() {
 
           {/* Column 3: Contact Details */}
           <div className="lg:col-span-3">
-            <h4 className="font-display font-bold font-label text-label-lg text-white tracking-wide">
+            <h4 className="font-label text-label-lg text-white tracking-wide">
               Contact Details
             </h4>
-            <ul className="mt-scale-sm-5 space-y-scale-sm-3 font-body text-body-sm text-white/70">
+            <ul className="mt-scale-sm-5 space-y-scale-sm-3 para-text-4 !text-white/70">
               <li className="flex items-start gap-scale-sm-3">
                 {/* @ts-expect-error iconify-icon is a web component */}
-                <iconify-icon icon="lucide:map-pin" className="text-accent shrink-0 mt0.5" />
+                <iconify-icon icon="lucide:map-pin" className="text-accent shrink-0 mt-0.5" />
                 <span>EStartUp India Corporate Tower, Connaught Place, New Delhi 110001, India</span>
               </li>
               <li className="flex items-center gap-scale-sm-3">
@@ -103,10 +103,10 @@ export default function Footer() {
 
           {/* Column 4: Newsletter */}
           {/* <div className="md:col-span-2 lg:col-span-3">
-            <h4 className="font-display font-bold font-label text-label-lg text-white tracking-wide">
+            <h4 className="font-label text-label-lg text-white tracking-wide">
               Founder Notes, Monthly
             </h4>
-            <p className="mt-scale-sm-4 font-body text-body-sm text-white/70 leading-relaxed">
+            <p className="mt-scale-sm-4 para-text-4 !text-white/70 !leading-relaxed">
               Essential Indian regulatory updates, tax deadlines, and DPIIT
               scheme alerts delivered directly to your inbox.
             </p>
@@ -116,17 +116,17 @@ export default function Footer() {
                   type="email"
                   placeholder="Enter work email"
                   aria-label="Email address for newsletter"
-                  className="w-full bg-transparent px-scale-sm-3 py-scale-sm-2 font-body text-body-sm text-white placeholder-white/50 border-0 focus:ring-0 focus:outline-none"
+                  className="w-full bg-transparent px-scale-sm-3 py-scale-sm-2 para-text-4 !text-white placeholder-white/50 border-0 focus:ring-0 focus:outline-none"
                   required
                 />
                 <button
                   type="submit"
-                  className="bg-accent hover:bg-[#E56000] text-on-accent px-scale-sm-4 py-scale-sm-2 rounded-DEFAULT font-semibold font-label text-label-sm transition-colors shrink-0 text-center"
+                  className="bg-accent hover:bg-[#E56000] text-on-accent px-scale-sm-4 py-scale-sm-2 rounded-DEFAULT font-semibold font-label !text-label-sm transition-colors shrink-0 text-center"
                 >
                   Join
                 </button>
               </div>
-              <span className="inline-block font-body text-body-xs text-white/50 mt-scale-sm-2">
+              <span className="inline-block para-text-5 !text-white/50 mt-scale-sm-2">
                 Zero spam. Unsubscribe anytime.
               </span>
             </form>
@@ -134,7 +134,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-scale-md-8 flex flex-col sm:flex-row items-center justify-between gap-scale-sm-4 font-body text-body-xs text-white/60 text-center sm:text-left">
+        <div className="mt-scale-md-8 flex flex-col sm:flex-row items-center justify-between gap-scale-sm-4 para-text-5 !text-white/60 text-center sm:text-left">
           <p>© 2026 EStartUp India. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-scale-sm-5 gap-y-scale-sm-3.5">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>

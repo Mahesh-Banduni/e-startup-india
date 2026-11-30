@@ -53,65 +53,59 @@ const services = [
 
 export default function ServicesDirectorySection() {
   return (
-    <section className="py-scale-lg-16 bg-white">
+    <section id="service-directory" className="py-scale-lg-16 bg-white scroll-mt-24">
       <div className="max-w-7xl mx-auto px-scale-md-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-scale-sm-4 mb-scale-md-10 pb-scale-sm-6 border-b border-outline">
           <div>
-            <span className="font-label text-label-xs font-bold uppercase tracking-wider text-primary bg-secondary border border-outline px-scale-sm-3 py-1 rounded-full">
+            <span className="font-label !text-label-xs font-bold uppercase tracking-wider text-primary bg-secondary border border-outline px-scale-sm-3 py-1 rounded-full">
               Core Offerings
             </span>
-            <h2 className="font-display font-bold text-headline-xl text-primary mt-scale-sm-2">
+            <h2 className="text-headline-xl text-primary mt-scale-sm-2">
               Comprehensive Startup &amp; Enterprise Services
             </h2>
-            <p className="font-body text-body-sm text-muted-gray mt-1">
+            <p className="para-text-4 !text-muted-gray mt-1">
               End-to-end legal, regulatory, taxation, and advisory solutions
               tailored for Indian businesses.
             </p>
           </div>
-          <div className="text-right shrink-0">
-            <span className="font-label text-label-sm font-semibold text-charcoal bg-secondary border border-outline px-scale-sm-4 py-scale-sm-2 rounded-full inline-flex items-center gap-scale-sm-2">
-              <span className="w-scale-sm-2 h-scale-sm-2 rounded-full bg-tertiary" />
-              Showing 8 Professional Solutions
-            </span>
-          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-scale-sm-6">
-          {services.map((svc) => (
-            <article
-              key={svc.title}
-              className="bg-white rounded-xl border border-outline overflow-hidden card-shadow card-shadow-hover transition-all duration-200 flex flex-col justify-between group"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-variant border-b border-outline">
-                <img
-                  src={svc.img}
-                  alt={svc.alt}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-scale-sm-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="font-display font-bold text-headline-sm text-primary leading-tight">
-                    {svc.title}
-                  </h3>
-                  <p className="font-body text-body-sm text-muted-gray mt-scale-sm-2.5 leading-relaxed">
-                    {svc.desc}
-                  </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-scale-sm-6">
+            {services.map((svc) => (
+              <article
+                key={svc.title}
+                className="bg-white rounded-xl border border-outline overflow-hidden card-shadow card-shadow-hover transition-all duration-200 flex flex-col justify-between group"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-variant border-b border-outline">
+                  <img
+                    src={svc.img}
+                    alt={svc.alt}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
                 </div>
-                <div className="mt-scale-sm-6 pt-scale-sm-4 border-t border-outline">
-                  <Button
-                    href="/contact"
-                    size="sm"
-                    className="w-full py-scale-sm-2.5 font-bold"
-                  >
-                    <span>View More</span>
-                    {/* @ts-expect-error iconify-icon is a web component */}
-                    <iconify-icon icon="lucide:arrow-right" />
-                  </Button>
+                <div className="p-scale-sm-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-headline-sm text-primary leading-tight group-hover:text-accent transition-colors">
+                      {svc.title}
+                    </h3>
+                    <p className="para-text-4 !text-muted-gray mt-scale-sm-2.5 !leading-relaxed">
+                      {svc.desc}
+                    </p>
+                  </div>
+                  <div className="mt-scale-sm-6 pt-scale-sm-4 border-t border-outline">
+                    <Button
+                      href="/contact"
+                      size="sm"
+                      className="w-full py-scale-sm-2.5 font-bold"
+                    >
+                      <span>View More</span>
+                      {/* @ts-expect-error iconify-icon is a web component */}
+                      <iconify-icon icon="lucide:arrow-right" />
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
         </div>
       </div>
     </section>

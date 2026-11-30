@@ -3,13 +3,13 @@ export default function EligibleSpecializationsSection() {
     <section className="py-scale-lg-20 bg-secondary border-y border-outline">
       <div className="max-w-7xl mx-auto px-scale-md-12">
         <div className="text-center max-w-3xl mx-auto mb-scale-md-14">
-          <span className="font-label text-label-xs font-bold uppercase tracking-wider text-primary bg-white border border-outline px-scale-sm-3 py-1 rounded-full">
+          <span className="font-label !text-label-xs font-bold uppercase tracking-wider text-primary bg-white border border-outline px-scale-sm-3 py-1 rounded-full">
             Eligible Specializations
           </span>
-          <h2 className="font-display font-bold text-headline-xl text-primary mt-scale-sm-3">
+          <h2 className="text-headline-xl text-primary mt-scale-sm-3">
             Who Can Register?
           </h2>
-          <p className="font-body text-body-md text-muted-gray mt-scale-sm-2 leading-relaxed">
+          <p className="para-text-3 !text-muted-gray mt-scale-sm-2 !leading-relaxed">
             We empanel verified practitioners across 10 vital business and
             regulatory domains:
           </p>
@@ -27,17 +27,17 @@ export default function EligibleSpecializationsSection() {
             { icon: "lucide:target", iconColor: "text-primary", title: "Marketing Consultants", sub: "Growth & GTM" },
             { icon: "lucide:shield", iconColor: "text-accent", title: "IP Consultants", sub: "Trademarks & Patents" },
           ].map((p) => (
-            <div
+            <article
               key={p.title}
-              className="p-scale-sm-4 rounded-xl bg-white border border-outline text-center flex flex-col items-center justify-center hover:border-accent transition-colors"
+              className="min-h-40 p-scale-sm-4 rounded-2xl bg-white border border-outline text-center flex flex-col items-center justify-center card-shadow-hover transition-all duration-200 hover:-translate-y-1 hover:border-primary/20"
             >
-              <div className={`w-scale-md-10 h-scale-md-10 rounded-full bg-secondary ${p.iconColor} flex items-center justify-center mb-scale-sm-3`}>
+              <div className={`w-scale-md-12 h-scale-md-12 rounded-full bg-secondary ${p.iconColor} flex items-center justify-center mb-scale-sm-3`}>
                 {/* @ts-expect-error iconify-icon is a web component */}
-                <iconify-icon icon={p.icon} className="text-headline-sm" />
+                <iconify-icon icon={p.icon} className="!text-headline-lg" />
               </div>
-              <h3 className="font-display font-bold text-label-sm text-primary">{p.title}</h3>
-              <span className="font-body text-body-xs text-muted-gray mt-1">{p.sub}</span>
-            </div>
+              <h3 className="text-label-sm text-primary">{p.title}</h3>
+              <span className="para-text-5 !text-muted-gray mt-1">{p.sub}</span>
+            </article>
           ))}
         </div>
       </div>

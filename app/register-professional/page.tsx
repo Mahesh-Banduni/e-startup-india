@@ -1,6 +1,5 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import PartnerAnnouncementBar from "../components/register-professional/PartnerAnnouncementBar";
 import RegisterProfessionalHeroSection from "../components/register-professional/HeroSection";
 import RegistrationBenefitsSection from "../components/register-professional/RegistrationBenefitsSection";
 import EligibleSpecializationsSection from "../components/register-professional/EligibleSpecializationsSection";
@@ -8,11 +7,12 @@ import RegistrationFormSection from "../components/register-professional/Registr
 import VerificationProcessSection from "../components/register-professional/VerificationProcessSection";
 import PartnerNetworkSection from "../components/register-professional/PartnerNetworkSection";
 import FinalCallToActionSection from "../components/register-professional/FinalCallToActionSection";
+import AnnouncementBar from "../components/AnnouncementBar";
 
 export default function RegisterProfessionalPage() {
   return (
     <div className="min-h-screen flex flex-col bg-surface text-charcoal font-body antialiased selection:bg-accent/20 selection:text-primary">
-      <PartnerAnnouncementBar />
+      <AnnouncementBar />
 
       <Navbar />
 

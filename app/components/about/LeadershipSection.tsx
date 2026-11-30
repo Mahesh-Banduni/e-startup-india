@@ -1,15 +1,15 @@
 export default function LeadershipSection() {
   return (
     <section className="py-scale-lg-20 bg-white">
-      <div className="max-w-7xl mx-auto px-scale-lg-12">
+      <div className="max-w-7xl mx-auto px-scale-md-12">
         <div className="max-w-2xl mx-auto text-center mb-scale-lg-16">
-          <span className="font-label text-label-xs uppercase tracking-wider text-primary font-bold">
+          <span className="inline-flex items-center rounded-full border border-outline bg-secondary px-scale-sm-3 py-scale-sm-1.5 font-label !text-label-xs uppercase tracking-wider text-primary font-bold">
             MEET THE LEADERSHIP
           </span>
-          <h2 className="font-display font-bold text-headline-xl text-primary mt-scale-sm-2">
+          <h2 className="text-headline-xl text-primary mt-scale-sm-2">
             Executive Counsel &amp; Practice Leads
           </h2>
-          <p className="font-body text-body-md text-muted-gray mt-scale-sm-2">
+          <p className="para-text-3 !text-muted-gray mt-scale-sm-2">
             Decades of combined expertise across the Ministry of Corporate
             Affairs, DPIIT, and Direct Tax Boards.
           </p>
@@ -47,22 +47,22 @@ export default function LeadershipSection() {
           ].map((member) => (
             <article
               key={member.name}
-              className="bg-white rounded-xl border border-outline p-scale-sm-6 text-center card-shadow card-shadow-hover transition-all duration-200"
+              className="h-full bg-white rounded-2xl border border-outline p-scale-sm-6 text-center card-shadow card-shadow-hover transition-all duration-200 hover:-translate-y-1"
             >
               <img
                 src={member.img}
                 alt={member.name}
-                className="w-scale-lg-24 h-scale-lg-24 rounded-full mx-auto object-cover border-2 border-outline mb-scale-sm-4"
+                className="w-24 h-24 rounded-full mx-auto object-cover border-4 border-white ring-1 ring-outline mb-scale-sm-4 shadow-sm"
               />
-              <h3 className="font-display font-bold font-label text-label-lg text-primary">
+              <h3 className="font-label text-label-lg text-primary">
                 {member.name}
               </h3>
               <p
-                className={`font-label text-label-xs ${member.roleColor} font-bold mt-1`}
+                className={`font-label !text-label-xs ${member.roleColor} font-bold mt-1`}
               >
                 {member.role}
               </p>
-              <p className="font-body text-body-xs text-muted-gray mt-scale-sm-3 leading-relaxed">
+              <p className="para-text-5 !text-muted-gray mt-scale-sm-3 !leading-relaxed">
                 {member.bio}
               </p>
             </article>

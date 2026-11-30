@@ -4,7 +4,7 @@
 export default function AnnouncementBar() {
   return (
     <aside className="bg-primary text-on-primary border-b border-primary/20 px-scale-md-12 py-scale-sm-2 overflow-hidden">
-      <div className="max-w-7xl mx-auto font-body text-body-xs">
+      <div className="max-w-7xl mx-auto text-[12px] leading-[20px] sm:text-[13px] sm:leading-[21px] md:text-[14px] md:leading-[23px] lg:leading-[24px] text-white/90">
 
         {/* Mobile: Automatic marquee */}
         <div className="sm:hidden overflow-hidden whitespace-nowrap">

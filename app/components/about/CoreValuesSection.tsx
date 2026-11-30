@@ -3,13 +3,13 @@ export default function CoreValuesSection() {
     <section className="py-scale-lg-20 bg-secondary border-y border-outline">
       <div className="max-w-7xl mx-auto px-scale-md-12">
         <div className="max-w-2xl mx-auto text-center mb-scale-lg-16">
-          <span className="font-label text-label-xs uppercase tracking-wider text-primary font-bold">
+          <span className="inline-flex items-center rounded-full border border-outline bg-white px-scale-sm-3 py-scale-sm-1.5 font-label !text-label-xs uppercase tracking-wider text-primary font-bold">
             OUR GUIDING PRINCIPLES
           </span>
-          <h2 className="font-display font-bold text-headline-xl text-primary mt-scale-sm-2">
+          <h2 className="text-headline-xl text-primary mt-scale-sm-2">
             The Values That Drive Our Firm
           </h2>
-          <p className="font-body text-body-md text-muted-gray mt-scale-sm-2">
+          <p className="para-text-3 !text-muted-gray mt-scale-sm-2">
             How we maintain institutional trust while innovating on speed.
           </p>
         </div>
@@ -36,19 +36,19 @@ export default function CoreValuesSection() {
           ].map((val) => (
             <div
               key={val.title}
-              className="bg-white rounded-xl p-scale-sm-8 border border-outline card-shadow"
+              className="h-full bg-white rounded-2xl p-scale-sm-8 border border-outline card-shadow card-shadow-hover transition-all duration-200 hover:-translate-y-1"
             >
-              <div className="w-scale-md-12 h-scale-md-12 rounded-lg bg-secondary text-primary flex items-center justify-center mb-scale-sm-6">
+              <div className="w-scale-md-12 h-scale-md-12 rounded-xl bg-secondary text-primary flex items-center justify-center mb-scale-sm-6 ring-1 ring-inset ring-outline/70">
                 {/* @ts-expect-error iconify-icon is a web component */}
                 <iconify-icon
                   icon={val.icon}
-                  className={`${val.iconColor} text-headline-sm`}
+                  className={`${val.iconColor} !text-headline-sm`}
                 />
               </div>
-              <h3 className="font-display font-bold text-headline-sm text-primary">
+              <h3 className="text-headline-sm text-primary">
                 {val.title}
               </h3>
-              <p className="font-body text-body-sm text-muted-gray mt-scale-sm-3 leading-relaxed">
+              <p className="para-text-4 !text-muted-gray mt-scale-sm-3 !leading-relaxed">
                 {val.desc}
               </p>
             </div>

@@ -26,13 +26,13 @@ export default function RegistrationFormSection() {
     <section id="registration-form" className="py-scale-lg-24 bg-surface">
       <div className="max-w-5xl mx-auto px-scale-md-12">
         <div className="text-center max-w-2xl mx-auto mb-scale-md-12">
-          <span className="font-label text-label-xs font-bold uppercase tracking-wider text-primary bg-secondary border border-outline px-scale-sm-3 py-1 rounded-full">
+          <span className="font-label !text-label-xs font-bold uppercase tracking-wider text-primary bg-secondary border border-outline px-scale-sm-3 py-1 rounded-full">
             Application Portal
           </span>
-          <h2 className="font-display font-bold text-headline-xl text-primary mt-scale-sm-3">
+          <h2 className="text-headline-xl text-primary mt-scale-sm-3">
             Professional Registration Form
           </h2>
-          <p className="font-body text-body-md text-muted-gray mt-scale-sm-2 leading-relaxed">
+          <p className="para-text-3 !text-muted-gray mt-scale-sm-2 !leading-relaxed">
             Please complete all details accurately. Credential checks are
             completed within 48 business hours.
           </p>
@@ -49,10 +49,10 @@ export default function RegistrationFormSection() {
                   return (
                     <div
                       key={s.n}
-                      className={`flex items-center gap-scale-sm-2 font-label text-label-xs font-bold ${isActive || isDone ? "text-primary" : "text-muted-gray"}`}
+                      className={`flex items-center gap-scale-sm-2 font-label !text-label-xs font-bold ${isActive || isDone ? "text-primary" : "text-muted-gray"}`}
                     >
                       <span
-                        className={`w-scale-sm-6 h-scale-sm-6 rounded-full flex items-center justify-center text-label-xs ${
+                        className={`w-scale-sm-6 h-scale-sm-6 rounded-full flex items-center justify-center !text-label-xs ${
                           isDone
                             ? "bg-tertiary text-white"
                             : isActive
@@ -73,15 +73,15 @@ export default function RegistrationFormSection() {
           <form onSubmit={handleSubmit} className="p-scale-md-10">
             {/* SUCCESS STATE */}
             {submitted && (
-              <div className="text-center py12 px6">
+              <div className="text-center py-scale-lg-16 px-scale-md-8">
                 <div className="w-scale-md-16 h-scale-md-16 rounded-full bg-secondary text-tertiary flex items-center justify-center mx-auto mb-scale-sm-5 border border-outline">
                   {/* @ts-expect-error iconify-icon is a web component */}
-                  <iconify-icon icon="lucide:check" className="text-headline-lg" />
+                  <iconify-icon icon="lucide:check" className="!text-headline-lg" />
                 </div>
-                <h3 className="font-display font-bold text-headline-md text-primary">
+                <h3 className="text-headline-md text-primary">
                   Registration Submitted Successfully!
                 </h3>
-                <p className="font-body text-body-md text-muted-gray max-w-lg mx-auto mt-scale-sm-2 leading-relaxed">
+                <p className="para-text-3 !text-muted-gray max-w-lg mx-auto mt-scale-sm-2 !leading-relaxed">
                   Thank you for applying to join the EStartUp India
                   Professional Partner Network. Your application ID is{" "}
                   <strong className="text-primary font-mono font-bold">
@@ -114,8 +114,8 @@ export default function RegistrationFormSection() {
             {!submitted && currentStep === 1 && (
               <div>
                 <div className="mb-scale-sm-6 pb-scale-sm-4 border-b border-outline">
-                  <h3 className="font-display font-bold text-headline-sm text-primary">A. Personal Information</h3>
-                  <p className="font-body text-body-xs text-muted-gray mt-1">Primary contact points for correspondence and verification.</p>
+                  <h3 className="text-headline-sm text-primary">A. Personal Information</h3>
+                  <p className="para-text-5 !text-muted-gray mt-1">Primary contact points for correspondence and verification.</p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-scale-sm-6">
                   <div>
@@ -129,7 +129,7 @@ export default function RegistrationFormSection() {
                   <div>
                     <Label htmlFor="mobileNumber">Mobile Number (WhatsApp Enabled) <span className="text-primary font-bold">*</span></Label>
                     <div className="flex items-center">
-                      <span className="inline-flex items-center px-scale-sm-3.5 py-scale-sm-3 rounded-l-DEFAULT border border-r-0 border-outline bg-secondary text-primary font-semibold text-label-sm">+91</span>
+                      <span className="inline-flex items-center px-scale-sm-3.5 py-scale-sm-3 rounded-l-DEFAULT border border-r-0 border-outline bg-secondary text-primary font-semibold !text-label-sm">+91</span>
                       <Input id="mobileNumber" type="tel" name="mobileNumber" placeholder="98765 43210" pattern="[0-9]{10}" required className="rounded-r-DEFAULT" />
                     </div>
                   </div>
@@ -152,8 +152,8 @@ export default function RegistrationFormSection() {
             {!submitted && currentStep === 2 && (
               <div>
                 <div className="mb-scale-sm-6 pb-scale-sm-4 border-b border-outline">
-                  <h3 className="font-display font-bold text-headline-sm text-primary">B. Professional Information</h3>
-                  <p className="font-body text-body-xs text-muted-gray mt-1">Credentials, council registrations, and experience tenure.</p>
+                  <h3 className="text-headline-sm text-primary">B. Professional Information</h3>
+                  <p className="para-text-5 !text-muted-gray mt-1">Credentials, council registrations, and experience tenure.</p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-scale-sm-6">
                   <div>
@@ -218,8 +218,8 @@ export default function RegistrationFormSection() {
             {!submitted && currentStep === 3 && (
               <div>
                 <div className="mb-scale-sm-6 pb-scale-sm-4 border-b border-outline">
-                  <h3 className="font-display font-bold text-headline-sm text-primary">C. Business &amp; Practice Information</h3>
-                  <p className="font-body text-body-xs text-muted-gray mt-1">Physical office presence and digital verification profiles.</p>
+                  <h3 className="text-headline-sm text-primary">C. Business &amp; Practice Information</h3>
+                  <p className="para-text-5 !text-muted-gray mt-1">Physical office presence and digital verification profiles.</p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-scale-sm-6">
                   <div className="md:col-span-2">
@@ -282,21 +282,21 @@ export default function RegistrationFormSection() {
             {!submitted && currentStep === 4 && (
               <div>
                 <div className="mb-scale-sm-6 pb-scale-sm-4 border-b border-outline">
-                  <h3 className="font-display font-bold text-headline-sm text-primary">D. Services Offered</h3>
-                  <p className="font-body text-body-xs text-muted-gray mt-1">Select all professional services you offer.</p>
+                  <h3 className="text-headline-sm text-primary">D. Services Offered</h3>
+                  <p className="para-text-5 !text-muted-gray mt-1">Select all professional services you offer.</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-scale-sm-3 mb-scale-sm-8">
                   {["Accounting & Auditing", "Company Registration", "GST Registration & Filing", "Income Tax Filing", "Legal Consultancy", "Company Compliance", "Trademark Registration", "Business Consultancy", "Funding Consultancy", "Other Services"].map((svc) => (
                     <Label key={svc} variant="plain" className="flex items-center gap-scale-sm-3 p-scale-sm-3.5 rounded-lg border border-outline bg-surface hover:bg-secondary cursor-pointer transition-colors">
                       <Input variant="unstyled" type="checkbox" name="services" value={svc} className="rounded text-accent focus:ring-accent border-outline" />
-                      <span className="font-body text-body-sm text-charcoal font-medium">{svc}</span>
+                      <span className="para-text-4 !text-charcoal !font-medium">{svc}</span>
                     </Label>
                   ))}
                 </div>
 
                 <div className="mb-scale-sm-6 pb-scale-sm-4 border-b border-outline">
-                  <h3 className="font-display font-bold text-headline-sm text-primary">E. Document Upload (PDF / JPG / PNG, Max 10MB)</h3>
-                  <p className="font-body text-body-xs text-muted-gray mt-1">Uploaded documents are stored in 256-bit encrypted vaults for verification officers only.</p>
+                  <h3 className="text-headline-sm text-primary">E. Document Upload (PDF / JPG / PNG, Max 10MB)</h3>
+                  <p className="para-text-5 !text-muted-gray mt-1">Uploaded documents are stored in 256-bit encrypted vaults for verification officers only.</p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-scale-sm-6 mb-scale-sm-8">
                   {[
@@ -308,23 +308,23 @@ export default function RegistrationFormSection() {
                     <div key={doc.label} className="p-scale-sm-4 rounded-xl border border-dashed border-outline bg-surface hover:bg-secondary/40 transition-colors">
                       <div className="flex items-center gap-scale-sm-3 mb-scale-sm-2">
                         {/* @ts-expect-error iconify-icon is a web component */}
-                        <iconify-icon icon={doc.icon} className={`${doc.iconColor} text-headline-sm`} />
-                        <Label htmlFor={`document-${index}`} variant="plain" className="font-label text-label-sm font-semibold text-charcoal">
+                        <iconify-icon icon={doc.icon} className={`${doc.iconColor} !text-headline-sm`} />
+                        <Label htmlFor={`document-${index}`} variant="plain" className="font-label !text-label-sm font-semibold text-charcoal">
                           {doc.label} {doc.required && <span className="text-primary font-bold">*</span>}
                         </Label>
                       </div>
-                      <Input id={`document-${index}`} variant="unstyled" type="file" required={doc.required} className="w-full font-body text-body-xs text-muted-gray file:mr4 file:py-scale-sm-2 file:px-scale-sm-4 file:rounded-DEFAULT file:border-0 file:text-label-xs file:font-semibold file:bg-primary file:text-white hover:file:bg-primary/90" />
-                      <span className="block font-body text-body-xs text-muted-gray mt-1.5">{doc.hint}</span>
+                      <Input id={`document-${index}`} variant="unstyled" type="file" required={doc.required} className="w-full para-text-5 !text-muted-gray file:mr-4 file:py-scale-sm-2 file:px-scale-sm-4 file:rounded-DEFAULT file:border-0 file:!text-label-xs file:font-semibold file:bg-primary file:text-white hover:file:bg-primary/90" />
+                      <span className="block para-text-5 !text-muted-gray mt-1.5">{doc.hint}</span>
                     </div>
                   ))}
                   <div className="p-scale-sm-4 rounded-xl border border-dashed border-outline bg-surface hover:bg-secondary/40 transition-colors md:col-span-2">
                     <div className="flex items-center gap-scale-sm-3 mb-scale-sm-2">
                       {/* @ts-expect-error iconify-icon is a web component */}
-                      <iconify-icon icon="lucide:file-text" className="text-accent text-headline-sm" />
-                      <Label htmlFor="profile-resume" variant="plain" className="font-label text-label-sm font-semibold text-charcoal">Profile / Resume <span className="text-primary font-bold">*</span></Label>
+                      <iconify-icon icon="lucide:file-text" className="text-accent !text-headline-sm" />
+                      <Label htmlFor="profile-resume" variant="plain" className="font-label !text-label-sm font-semibold text-charcoal">Profile / Resume <span className="text-primary font-bold">*</span></Label>
                     </div>
-                    <Input id="profile-resume" variant="unstyled" type="file" required className="w-full font-body text-body-xs text-muted-gray file:mr4 file:py-scale-sm-2 file:px-scale-sm-4 file:rounded-DEFAULT file:border-0 file:text-label-xs file:font-semibold file:bg-primary file:text-white hover:file:bg-primary/90" />
-                    <span className="block font-body text-body-xs text-muted-gray mt-1.5">Detailed curriculum vitae / firm practice brochure</span>
+                    <Input id="profile-resume" variant="unstyled" type="file" required className="w-full para-text-5 !text-muted-gray file:mr-4 file:py-scale-sm-2 file:px-scale-sm-4 file:rounded-DEFAULT file:border-0 file:!text-label-xs file:font-semibold file:bg-primary file:text-white hover:file:bg-primary/90" />
+                    <span className="block para-text-5 !text-muted-gray mt-1.5">Detailed curriculum vitae / firm practice brochure</span>
                   </div>
                 </div>
 
@@ -347,8 +347,8 @@ export default function RegistrationFormSection() {
             {!submitted && currentStep === 5 && (
               <div>
                 <div className="mb-scale-sm-6 pb-scale-sm-4 border-b border-outline">
-                  <h3 className="font-display font-bold text-headline-sm text-primary">F. Additional Information</h3>
-                  <p className="font-body text-body-xs text-muted-gray mt-1">Provide specific focus areas and operational preferences.</p>
+                  <h3 className="text-headline-sm text-primary">F. Additional Information</h3>
+                  <p className="para-text-5 !text-muted-gray mt-1">Provide specific focus areas and operational preferences.</p>
                 </div>
                 <div className="space-y-scale-sm-6 mb-scale-sm-8">
                   <div>
@@ -372,19 +372,19 @@ export default function RegistrationFormSection() {
                 </div>
 
                 <div className="mb-scale-sm-6 pb-scale-sm-4 border-b border-outline">
-                  <h3 className="font-display font-bold text-headline-sm text-primary">G. Professional Declaration</h3>
-                  <p className="font-body text-body-xs text-muted-gray mt-1">Please confirm statutory veracity before final submission.</p>
+                  <h3 className="text-headline-sm text-primary">G. Professional Declaration</h3>
+                  <p className="para-text-5 !text-muted-gray mt-1">Please confirm statutory veracity before final submission.</p>
                 </div>
                 <div className="space-y-scale-sm-4 mb-scale-sm-8 py-scale-sm-5 rounded-xl bg-secondary/50 border border-outline">
                   <Label variant="plain" className="flex items-start gap-scale-sm-3 cursor-pointer">
                     <Input variant="unstyled" type="checkbox" name="declarationAccurate" required className="mt-1 rounded text-accent focus:ring-accent border-outline" />
-                    <span className="font-body text-body-sm text-charcoal">
+                    <span className="para-text-4 !text-charcoal">
                       I confirm that the information provided in this registration form and all uploaded credential documents are true, accurate, and valid to the best of my knowledge.
                     </span>
                   </Label>
                   <Label variant="plain" className="flex items-start gap-scale-sm-3 cursor-pointer">
                     <Input variant="unstyled" type="checkbox" name="declarationTerms" required className="mt-1 rounded text-accent focus:ring-accent border-outline" />
-                    <span className="font-body text-body-sm text-charcoal">
+                    <span className="para-text-4 !text-charcoal">
                       I agree to the{" "}
                       <a href="#" className="text-primary font-bold underline hover:text-accent">Terms and Conditions</a>,{" "}
                       <a href="#" className="text-primary font-bold underline hover:text-accent">Privacy Policy</a>, and understand that empanelment is subject to credential verification and onboarding approval.

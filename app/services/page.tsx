@@ -2,7 +2,6 @@ import AnnouncementBar from "../components/AnnouncementBar";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ServicesHeroSection from "../components/services/HeroSection";
-import ServiceFiltersSection from "../components/services/ServiceFiltersSection";
 import ServicesDirectorySection from "../components/services/ServicesDirectorySection";
 import ConsultationBannerSection from "../components/services/ConsultationBannerSection";
 
@@ -22,10 +21,7 @@ export default function ServicesPage() {
         {/* PAGE HERO */}
         <ServicesHeroSection />
 
-        {/* SEARCH & FILTER TABS */}
-        <ServiceFiltersSection />
-
-        {/* SERVICES DIRECTORY GRID */}
+        {/* SERVICE DIRECTORY */}
         <ServicesDirectorySection />
 
         {/* ENTERPRISE CONSULTATION BANNER */}

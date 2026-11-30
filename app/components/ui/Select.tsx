@@ -20,7 +20,7 @@ export default function Select({
     <select
       {...props}
       className={cn(
-        "w-full rounded-DEFAULT border border-outline px-scale-sm-4 py-scale-sm-3 font-body text-body-sm text-charcoal focus:border-accent focus-visible:ring-2 focus-visible:ring-primary focus:outline-none",
+        "w-full rounded-DEFAULT border border-outline px-scale-sm-4 py-scale-sm-3 para-text-4 !text-charcoal focus:border-accent focus-visible:ring-2 focus-visible:ring-primary focus:outline-none",
         variantClasses[variant],
         className,
       )}

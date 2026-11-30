@@ -40,9 +40,9 @@ const variantClasses: Record<Variant, string> = {
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "px-scale-sm-3 py-scale-sm-1.5 text-label-sm",
-  md: "px-scale-sm-5 py-scale-sm-3 text-label-md",
-  lg: "px-scale-sm-7 py-scale-sm-3.5 text-label-lg",
+  sm: "px-scale-sm-3 py-scale-sm-1.5 !text-label-sm",
+  md: "px-scale-sm-5 py-scale-sm-3 !text-label-md",
+  lg: "px-scale-sm-7 py-scale-sm-3.5 !text-label-lg",
 };
 
 const baseClasses =
