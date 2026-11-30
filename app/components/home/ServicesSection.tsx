@@ -1,4 +1,5 @@
 import { Button } from "../ui";
+import ServiceCard from "../services/ServiceCard";
 
 const serviceCards = [
   {
@@ -100,17 +101,7 @@ export default function HomeServicesSection() {
       <div className="max-w-7xl mx-auto px-scale-md-12 mt-scale-md-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-scale-sm-5">
           {displayServices.map((card) => (
-            <article key={card.title} className="bg-white rounded-xl border border-outline overflow-hidden card-shadow card-shadow-hover transition-all duration-200 flex flex-col group">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-variant border-b border-outline">
-                <img src={card.image} alt={card.alt} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
-              </div>
-              <div className="p-scale-sm-5 flex-1 flex flex-col">
-                <div>
-                  <h3 className="text-headline-sm text-primary leading-tight group-hover:text-accent transition-colors">{card.title}</h3>
-                  <p className="mt-scale-sm-2.5 para-text-4 !text-muted-gray !leading-relaxed">{card.description}</p>
-                </div>
-              </div>
-            </article>
+            <ServiceCard key={card.title} image={card.image} alt={card.alt} title={card.title} description={card.description} category={card.category} href="/services" actionLabel="Explore service" index={serviceCards.indexOf(card) + 1} />
           ))}
         </div>
       </div>

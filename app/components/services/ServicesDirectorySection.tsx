@@ -1,4 +1,4 @@
-import { Button } from "../ui";
+import ServiceCard from "./ServiceCard";
 
 const services = [
   {
@@ -71,40 +71,18 @@ export default function ServicesDirectorySection() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-scale-sm-6">
-            {services.map((svc) => (
-              <article
+            {services.map((svc, index) => (
+              <ServiceCard
                 key={svc.title}
-                className="bg-white rounded-xl border border-outline overflow-hidden card-shadow card-shadow-hover transition-all duration-200 flex flex-col justify-between group"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-variant border-b border-outline">
-                  <img
-                    src={svc.img}
-                    alt={svc.alt}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-scale-sm-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-headline-sm text-primary leading-tight group-hover:text-accent transition-colors">
-                      {svc.title}
-                    </h3>
-                    <p className="para-text-4 !text-muted-gray mt-scale-sm-2.5 !leading-relaxed">
-                      {svc.desc}
-                    </p>
-                  </div>
-                  <div className="mt-scale-sm-6 pt-scale-sm-4 border-t border-outline">
-                    <Button
-                      href="/contact"
-                      size="sm"
-                      className="w-full py-scale-sm-2.5 font-bold"
-                    >
-                      <span>View More</span>
-                      {/* @ts-expect-error iconify-icon is a web component */}
-                      <iconify-icon icon="lucide:arrow-right" />
-                    </Button>
-                  </div>
-                </div>
-              </article>
+                image={svc.img}
+                alt={svc.alt}
+                title={svc.title}
+                description={svc.desc}
+                category={["Registration", "Registration", "Compliance", "Compliance", "Funding", "Funding", "Intellectual property", "Advisory"][index] ?? "Services"}
+                href="/contact"
+                actionLabel="Discuss this service"
+                index={index + 1}
+              />
             ))}
         </div>
       </div>
