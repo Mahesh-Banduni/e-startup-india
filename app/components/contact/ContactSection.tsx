@@ -187,7 +187,7 @@ export default function ContactSection() {
                     Toll-Free Founder Helpline
                   </h3>
                   <p className="para-text-4 !text-charcoal !font-semibold mt-1">
-                    +91 88810 68681
+                    +91 79052 29754
                   </p>
                   <p className="para-text-5 !text-muted-gray">
                     Monday through Saturday, 9:30 AM – 7:00 PM IST

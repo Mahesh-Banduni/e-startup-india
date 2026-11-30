@@ -36,7 +36,7 @@ export default function FinalCallToActionSection() {
                     {/* @ts-expect-error iconify-icon is a web component */}
                     <iconify-icon icon="lucide:phone-call" />
                   </div>
-                  <span>+91 88810 68681</span>
+                  <span>+91 79052 29754</span>
                 </a>
               </div>
             </div>

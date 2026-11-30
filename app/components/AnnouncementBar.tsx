@@ -12,7 +12,7 @@ export default function AnnouncementBar() {
             <span className="flex items-center gap-2 font-medium">
               {/* @ts-expect-error iconify-icon is a web component */}
               <iconify-icon icon="lucide:phone-call" className="text-accent" />
-              +91 88810 68681
+              +91 79052 29754
             </span>
 
             <span className="flex items-center gap-2 font-medium">
@@ -37,7 +37,7 @@ export default function AnnouncementBar() {
             <span className="flex items-center gap-2 font-medium">
               {/* @ts-expect-error iconify-icon is a web component */}
               <iconify-icon icon="lucide:phone-call" className="text-accent" />
-              +91 88810 68681
+              +91 79052 29754
             </span>
 
             <span className="flex items-center gap-2 font-medium">
@@ -66,7 +66,7 @@ export default function AnnouncementBar() {
             <a href="tel:+918881068681" className="flex items-center gap-2 hover:text-accent transition-colors font-medium">
               {/* @ts-expect-error iconify-icon is a web component */}
               <iconify-icon icon="lucide:phone-call" className="text-accent" />
-              +91 88810 68681
+              +91 79052 29754
             </a>
 
             <span className="hidden md:inline-block text-white/70">•</span>

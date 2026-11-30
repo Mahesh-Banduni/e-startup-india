@@ -22,7 +22,7 @@ export default function ConsultationSection() {
           <Button href="tel:+918881068681" variant="dark-outline" size="lg" className="w-full sm:w-auto border-2 border-white/80 font-bold text-center">
             {/* @ts-expect-error iconify-icon is a web component */}
             <iconify-icon icon="lucide:phone-call" className="text-accent" />
-            <span>+91 88810 68681</span>
+            <span>+91 79052 29754</span>
           </Button>
         </div>
           </div>

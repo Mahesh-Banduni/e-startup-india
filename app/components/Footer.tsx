@@ -90,7 +90,7 @@ export default function Footer() {
                 {/* @ts-expect-error iconify-icon is a web component */}
                 <iconify-icon icon="lucide:phone" className="text-accent shrink-0" />
                 <a href="tel:+918881068681" className="hover:text-white transition-colors">
-                  +91 88810 68681
+                  +91 79052 29754
                 </a>
               </li>
               <li className="flex items-center gap-scale-sm-3">
